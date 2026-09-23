@@ -390,7 +390,7 @@ function Preorder() {
 
           <div className="mt-8 flex flex-wrap items-end gap-x-4 gap-y-2">
             <span className="font-heading text-5xl font-extrabold tracking-tight">
-              {(earlyBirdActive ? BASE_PRICE * 0.9 : BASE_PRICE).toLocaleString("vi-VN")}
+              {(earlyBirdActive ? DISCOUNTED_PRICE : BASE_PRICE).toLocaleString("vi-VN")}
               đ
             </span>
             {earlyBirdActive ? (
