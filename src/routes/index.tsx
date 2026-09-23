@@ -30,7 +30,8 @@ import cardsSkienThuong from "@/assets/cards-skien-thuong.png.asset.json";
 import cardsNghiepvu from "@/assets/cards-nghiepvu.png.asset.json";
 
 const EARLY_BIRD_LIMIT = 100;
-const BASE_PRICE = 200_000;
+const BASE_PRICE = 220_000;
+const DISCOUNTED_PRICE = 200_000;
 
 export const Route = createFileRoute("/")({
   head: () => ({
