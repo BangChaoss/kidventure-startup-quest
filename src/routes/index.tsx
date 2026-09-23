@@ -408,7 +408,7 @@ function Preorder() {
               Đơn đặt trước gồm
             </p>
             <p className="mt-2">
-              Hộp game Life On Board · 132 lá bài (Nhân sự, Sản phẩm, Sự kiện,
+              Hộp game Life On Board · 122 lá bài (Nhân sự, Sản phẩm, Sự kiện,
               Nghiệp vụ) · bản hướng dẫn chơi tiếng Việt.
             </p>
           </div>
