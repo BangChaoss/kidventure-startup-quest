@@ -1,24 +1,561 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { toast } from "sonner";
+import {
+  Users,
+  Clock,
+  Layers,
+  Lightbulb,
+  TrendingUp,
+  Zap,
+  Handshake,
+  CalendarCheck,
+  BadgePercent,
+  ScrollText,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  getPreorderCount,
+  submitPreorderLead,
+} from "@/lib/preorder.functions";
+import heroBox from "@/assets/hero-box.png.asset.json";
+import logo from "@/assets/logo.png.asset.json";
+import cardsNhansu from "@/assets/cards-nhansu.png.asset.json";
+import cardsSanpham from "@/assets/cards-sanpham.png.asset.json";
+import cardsSkienThuong from "@/assets/cards-skien-thuong.png.asset.json";
+import cardsNghiepvu from "@/assets/cards-nghiepvu.png.asset.json";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const EARLY_BIRD_LIMIT = 100;
+const BASE_PRICE = 200_000;
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      {
+        title: "Life On Board — Board game khởi nghiệp cho học sinh cấp 2",
+      },
+      {
+        name: "description",
+        content:
+          "Life On Board là board game giáo dục khởi nghiệp cho học sinh cấp 2: tuyển nhân sự, ra sản phẩm, vượt biến động thị trường trong 20–30 phút. Đặt trước với ưu đãi 10% cho 100 đơn đầu.",
+      },
+      {
+        property: "og:title",
+        content: "Life On Board — Board game khởi nghiệp cho học sinh cấp 2",
+      },
+      {
+        property: "og:description",
+        content:
+          "3–6 người chơi · 11+ tuổi · 20–30 phút · 132 lá bài. Đang mở bán từ 22/09/2026, ưu đãi 10% cho 100 đơn đầu.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
-});
+);
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <SiteHeader />
+      <main>
+        <Hero />
+        <Features />
+        <Preorder />
+      </main>
+      <SiteFooter />
     </div>
+  );
+}
+
+function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <a href="#top" className="flex items-center gap-2.5">
+          <img src={logo.url} alt="Logo Life On Board" className="h-10 w-auto" />
+          <span className="font-heading text-sm font-extrabold uppercase tracking-wide text-primary sm:text-base">
+            Life On Board
+          </span>
+        </a>
+        <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
+          <a href="#cach-choi" className="transition-colors hover:text-foreground">
+            Cách chơi
+          </a>
+          <a href="#pre-order" className="transition-colors hover:text-foreground">
+            Đặt trước
+          </a>
+        </nav>
+        <Button asChild className="bg-accent font-semibold text-accent-foreground hover:bg-accent/90">
+          <a href="#pre-order">Đặt trước</a>
+        </Button>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="relative overflow-hidden">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20">
+        <div>
+          <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            Board game giáo dục khởi nghiệp
+          </p>
+          <h1 className="mt-4 font-heading text-4xl font-extrabold leading-tight text-primary sm:text-5xl">
+            Ván bài đầu tiên về khởi nghiệp của con
+          </h1>
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Life On Board đưa học sinh cấp 2 vào vai nhà sáng lập: tuyển nhân sự,
+            phát triển sản phẩm và vượt qua biến động thị trường — trong một ván
+            chơi 20–30 phút cùng gia đình hoặc bạn bè.
+          </p>
+          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              { icon: Users, label: "3–6 người chơi" },
+              { icon: CalendarCheck, label: "11+ tuổi" },
+              { icon: Clock, label: "20–30 phút" },
+              { icon: Layers, label: "132 lá bài" },
+            ].map(({ icon: Icon, label }) => (
+              <div
+                key={label}
+                className="flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-3 text-center"
+              >
+                <Icon className="h-4 w-4 text-accent-foreground/70" aria-hidden />
+                <dt className="sr-only">{label}</dt>
+                <dd className="text-xs font-semibold text-foreground sm:text-sm">
+                  {label}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="lg" className="bg-accent text-base font-bold text-accent-foreground hover:bg-accent/90">
+              <a href="#pre-order">Đặt trước — ưu đãi 10% cho 100 đơn đầu</a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="border-primary/30 text-base font-semibold text-primary hover:bg-secondary">
+              <a href="#cach-choi">Xem cách chơi</a>
+            </Button>
+          </div>
+          <p className="mt-4 text-xs text-muted-foreground">
+            Đang mở bán từ 22/09/2026. Chưa thu thanh toán ở bước đặt trước.
+          </p>
+        </div>
+        <div className="relative mx-auto w-full max-w-md">
+          <div className="absolute inset-6 -z-10 rounded-4xl bg-secondary" aria-hidden />
+          <img
+            src={heroBox.url}
+            alt="Hộp board game Life On Board"
+            className="w-full rounded-2xl object-contain drop-shadow-xl"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const cardGroups = [
+  {
+    image: cardsNhansu.url,
+    name: "Nhân sự",
+    count: "54 lá · 5 loại nhân viên",
+    description:
+      "Tuyển Sale, Coder, thực tập sinh… Mỗi người có thế mạnh riêng — chọn đội ngũ phù hợp để tối ưu doanh thu.",
+    accent: "text-brand-green",
+  },
+  {
+    image: cardsSanpham.url,
+    name: "Sản phẩm",
+    count: "38 lá · 13 dòng sản phẩm",
+    description:
+      "Từ quán café đến công cụ AI: sản phẩm càng giá trị thì càng cần vốn và chiến lược để bán được.",
+    accent: "text-brand-yellow",
+  },
+  {
+    image: cardsSkienThuong.url,
+    name: "Sự kiện",
+    count: "20 lá · 10 thường + 10 đặc biệt",
+    description:
+      "Thị trường không đứng yên: khủng hoảng truyền thông, Black Friday, cơn sốt công nghệ đến bất ngờ.",
+    accent: "text-brand-red",
+  },
+  {
+    image: cardsNghiepvu.url,
+    name: "Nghiệp vụ",
+    count: "20 lá · 6 loại thẻ",
+    description:
+      "Tuyển dụng, chế tác, hợp tác… và cả Copycats — quyết định của bạn thay đổi ván chơi của cả bàn.",
+    accent: "text-brand-green",
+  },
+];
+
+const skills = [
+  {
+    icon: Lightbulb,
+    title: "Tư duy ra quyết định",
+    text: "Mỗi lượt là một lựa chọn có đánh đổi: tuyển người hay giữ tiền, mở rộng hay chờ thời.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Hiểu cung – cầu & doanh thu",
+    text: "Con thấy trực tiếp giá trị sản phẩm và doanh thu gắn với nhau qua các lượt chơi.",
+  },
+  {
+    icon: Zap,
+    title: "Thích ứng với biến động",
+    text: "Thẻ Sự kiện khiến kế hoạch phải điều chỉnh — luyện phản xạ trước thay đổi.",
+  },
+  {
+    icon: Handshake,
+    title: "Tranh luận & hợp tác",
+    text: "Thẻ Hợp tác và Copycats mở ra đàm phán: cùng thắng, hoặc không.",
+  },
+];
+
+function Features() {
+  return (
+    <section id="cach-choi" className="border-y border-border bg-card">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+        <div className="max-w-2xl">
+          <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            Cách chơi
+          </p>
+          <h2 className="mt-3 font-heading text-3xl font-extrabold text-primary sm:text-4xl">
+            Bốn bộ bài, một thị trường sống động
+          </h2>
+          <p className="mt-4 text-muted-foreground">
+            Mỗi người chơi xây một doanh nghiệp riêng từ 4 bộ thẻ. Người có doanh
+            thu cao nhất sau trận cuối thắng — nhưng không ai tránh được những
+            cú xoay của thị trường.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {cardGroups.map((group) => (
+            <article
+              key={group.name}
+              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm"
+            >
+              <img
+                src={group.image}
+                alt={`Thẻ bài ${group.name} trong Life On Board`}
+                className="aspect-[3/2] w-full object-cover"
+              />
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="font-heading text-lg font-bold text-primary">
+                    {group.name}
+                  </h3>
+                  <span className={`text-xs font-semibold ${group.accent}`}>
+                    {group.count}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {group.description}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-14">
+          <h3 className="font-heading text-2xl font-bold text-primary">
+            Con luyện được gì qua mỗi ván?
+          </h3>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {skills.map(({ icon: Icon, title, text }) => (
+              <div
+                key={title}
+                className="rounded-2xl border border-border bg-background p-5"
+              >
+                <Icon className="h-6 w-6 text-accent-foreground" aria-hidden />
+                <h4 className="mt-3 font-heading text-base font-bold text-primary">
+                  {title}
+                </h4>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <aside className="mt-12 rounded-2xl border border-border bg-secondary/60 p-5">
+          <div className="flex items-start gap-3">
+            <ScrollText className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">Về lợi ích giáo dục:</span>{" "}
+              các nghiên cứu gần đây (Thái Lan 2023, Indonesia 2023, tổng quan hệ
+              thống 2020) cho thấy board game hỗ trợ tích cực kỹ năng kinh tế và
+              khởi nghiệp —{" "}
+              <a
+                className="underline decoration-dotted underline-offset-2 hover:text-foreground"
+                href="https://so04.tci-thaijo.org/index.php/kkbsjournal/article/view/266754"
+                target="_blank"
+                rel="noreferrer"
+              >
+                [1]
+              </a>{" "}
+              <a
+                className="underline decoration-dotted underline-offset-2 hover:text-foreground"
+                href="https://doi.org/10.1177/07356331231209772"
+                target="_blank"
+                rel="noreferrer"
+              >
+                [2]
+              </a>{" "}
+              <a
+                className="underline decoration-dotted underline-offset-2 hover:text-foreground"
+                href="https://doi.org/10.1108/978-1-78973-507-920201005"
+                target="_blank"
+                rel="noreferrer"
+              >
+                [3]
+              </a>
+              . Phần lớn nghiên cứu thực hiện trên sinh viên nên với học sinh cấp 2,
+              hãy xem Life On Board là công cụ bổ trợ bên cạnh trải nghiệm thực tế,
+              không thay thế.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+function Preorder() {
+  const queryClient = useQueryClient();
+  const submitLead = useServerFn(submitPreorderLead);
+  const [form, setForm] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    quantity: "1",
+  });
+
+  const { data: countData } = useQuery({
+    queryKey: ["preorder-count"],
+    queryFn: useServerFn(getPreorderCount),
+  });
+  const totalLeads = countData?.totalLeads ?? 0;
+  const earlyBirdLeft = Math.max(EARLY_BIRD_LIMIT - totalLeads, 0);
+  const earlyBirdActive = earlyBirdLeft > 0;
+
+  const mutation = useMutation({
+    mutationFn: (input: {
+      fullName: string;
+      email: string;
+      phone: string;
+      quantity: number;
+    }) => submitLead({ data: input }),
+    onSuccess: (result) => {
+      toast.success(
+        `Đã ghi nhận đơn của bạn! Chúng tôi sẽ liên hệ qua điện thoại/email để chốt đơn.`,
+      );
+      setForm({ fullName: "", email: "", phone: "", quantity: "1" });
+      queryClient.setQueryData(["preorder-count"], {
+        totalLeads: result.totalLeads,
+      });
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || "Không gửi được đơn, vui lòng thử lại.");
+    },
+  });
+
+  function handleSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    const quantity = Number(form.quantity);
+    mutation.mutate({
+      fullName: form.fullName,
+      email: form.email,
+      phone: form.phone,
+      quantity: Number.isFinite(quantity) ? quantity : 1,
+    });
+  }
+
+  return (
+    <section id="pre-order" className="bg-primary text-primary-foreground">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20">
+        <div>
+          <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-primary-foreground/70">
+            Đặt trước
+          </p>
+          <h2 className="mt-3 font-heading text-3xl font-extrabold sm:text-4xl">
+            Giữ suất Life On Board đầu tiên
+          </h2>
+
+          <div className="mt-8 flex flex-wrap items-end gap-x-4 gap-y-2">
+            <span className="font-heading text-5xl font-extrabold tracking-tight">
+              {(earlyBirdActive ? BASE_PRICE * 0.9 : BASE_PRICE).toLocaleString("vi-VN")}
+              đ
+            </span>
+            {earlyBirdActive ? (
+              <span className="text-lg text-primary-foreground/60 line-through">
+                {BASE_PRICE.toLocaleString("vi-VN")}đ
+              </span>
+            ) : null}
+            <span className="text-sm text-primary-foreground/70">/ bộ</span>
+          </div>
+
+          <ul className="mt-6 space-y-3 text-sm">
+            <li className="flex items-start gap-2.5">
+              <BadgePercent className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" aria-hidden />
+              <span>
+                Giảm 10% cho {EARLY_BIRD_LIMIT} đơn đầu tiên —{" "}
+                <span className="font-semibold">
+                  còn {earlyBirdLeft} suất ưu đãi
+                </span>
+                .
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <CalendarCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" aria-hidden />
+              <span>
+                Mở bán chính thức từ <span className="font-semibold">22/09/2026</span> —
+                đang nhận đặt trước.
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <ScrollText className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" aria-hidden />
+              <span>
+                Chưa thu thanh toán ở bước này: sau khi gửi form, chúng tôi sẽ liên
+                hệ qua điện thoại/email để chốt đơn và xác nhận thời gian giao hàng.
+              </span>
+            </li>
+          </ul>
+
+          <div className="mt-8 rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-5 text-sm leading-relaxed text-primary-foreground/80">
+            <p className="font-heading font-bold text-primary-foreground">
+              Đơn đặt trước gồm
+            </p>
+            <p className="mt-2">
+              Hộp game Life On Board · 132 lá bài (Nhân sự, Sản phẩm, Sự kiện,
+              Nghiệp vụ) · bản hướng dẫn chơi tiếng Việt.
+            </p>
+          </div>
+        </div>
+
+        <form
+          onSubmit={handleSubmit}
+          className="h-fit rounded-3xl bg-card p-6 text-card-foreground shadow-lg sm:p-8"
+        >
+          <h3 className="font-heading text-xl font-bold text-primary">
+            Thông tin đặt trước
+          </h3>
+          <div className="mt-5 grid gap-4">
+            <div className="grid gap-1.5">
+              <Label htmlFor="fullName">Họ tên phụ huynh</Label>
+              <Input
+                id="fullName"
+                required
+                minLength={2}
+                maxLength={120}
+                value={form.fullName}
+                onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                placeholder="Nguyễn Văn A"
+                autoComplete="name"
+              />
+            </div>
+            <div className="grid gap-1.5">
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                required
+                maxLength={255}
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                placeholder="ban@vidu.vn"
+                autoComplete="email"
+              />
+            </div>
+            <div className="grid gap-1.5">
+              <Label htmlFor="phone">Số điện thoại</Label>
+              <Input
+                id="phone"
+                type="tel"
+                required
+                value={form.phone}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                placeholder="09xx xxx xxx"
+                autoComplete="tel"
+              />
+            </div>
+            <div className="grid gap-1.5">
+              <Label htmlFor="quantity">Số bộ (1–20)</Label>
+              <Input
+                id="quantity"
+                type="number"
+                min={1}
+                max={20}
+                required
+                value={form.quantity}
+                onChange={(e) => setForm({ ...form, quantity: e.target.value })}
+              />
+            </div>
+          </div>
+          <Button
+            type="submit"
+            size="lg"
+            disabled={mutation.isPending}
+            className="mt-6 w-full bg-accent text-base font-bold text-accent-foreground hover:bg-accent/90"
+          >
+            {mutation.isPending ? "Đang gửi…" : "Gửi đơn đặt trước"}
+          </Button>
+          <p className="mt-3 text-center text-xs text-muted-foreground">
+            Thông tin của bạn chỉ dùng để chốt đơn, không chia sẻ cho bên thứ ba.
+          </p>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function SiteFooter() {
+  return (
+    <footer className="border-t border-border bg-background">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-10 text-center sm:px-6">
+        <img src={logo.url} alt="Life On Board" className="h-14 w-auto" />
+        <p className="max-w-md text-sm text-muted-foreground">
+          Life On Board — board game giáo dục khởi nghiệp cho học sinh cấp 2.
+          Chơi cùng gia đình, học cùng bạn bè.
+        </p>
+        <p className="text-xs text-muted-foreground">
+          © 2026 Life On Board. Nghiên cứu trích dẫn:{" "}
+          <a
+            className="underline decoration-dotted underline-offset-2 hover:text-foreground"
+            href="https://so04.tci-thaijo.org/index.php/kkbsjournal/article/view/266754"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Thái Lan 2023
+          </a>
+          {" · "}
+          <a
+            className="underline decoration-dotted underline-offset-2 hover:text-foreground"
+            href="https://doi.org/10.1177/07356331231209772"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Indonesia 2023
+          </a>
+          {" · "}
+          <a
+            className="underline decoration-dotted underline-offset-2 hover:text-foreground"
+            href="https://doi.org/10.1108/978-1-78973-507-920201005"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Tổng quan 2020
+          </a>
+          .
+        </p>
+      </div>
+    </footer>
   );
 }
