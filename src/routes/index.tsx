@@ -496,7 +496,7 @@ function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-10 text-center sm:px-6">
         <img src={logo.url} alt="Life On Board" className="h-14 w-auto" />
         <p className="max-w-md text-sm text-muted-foreground">
-          Life On Board — board game giáo dục khởi nghiệp cho học sinh cấp 2.
+          Life On Board — board game giáo dục khởi nghiệp cho học sinh.
           Chơi cùng gia đình, học cùng bạn bè.
         </p>
         <p className="text-xs text-muted-foreground">
