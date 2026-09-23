@@ -41,6 +41,41 @@ export const getPreorderCount = createServerFn({ method: "GET" }).handler(
   },
 );
 
+const SHEET_ID = "14SBssgusTJkNbx3_Pe-gzDnDPG4AydlP-7P5isxJd_A";
+
+async function appendToSheet(data: LeadInput) {
+  const lovableKey = process.env["LOVABLE_API_KEY"];
+  const sheetsKey = process.env["GOOGLE_SHEETS_API_KEY"];
+  if (!lovableKey || !sheetsKey) {
+    console.error("sheets sync skipped: missing connector credentials");
+    return;
+  }
+  const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SHEET_ID}/values/DonDatTruoc!A:E:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${lovableKey}`,
+      "X-Connection-Api-Key": sheetsKey,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({
+      values: [
+        [
+          new Date().toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }),
+          data.fullName,
+          data.email,
+          data.phone,
+          data.quantity,
+        ],
+      ],
+    }),
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    console.error(`sheets append failed [${res.status}]: ${body}`);
+  }
+}
+
 export const submitPreorderLead = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => leadSchema.parse(data))
   .handler(async ({ data }) => {
@@ -54,6 +89,11 @@ export const submitPreorderLead = createServerFn({ method: "POST" })
     if (error) {
       console.error("preorder insert failed", error.message);
       throw new Error("Không lưu được đơn, vui lòng thử lại sau ít phút.");
+    }
+    try {
+      await appendToSheet(data);
+    } catch (e) {
+      console.error("sheets sync error", e);
     }
     const totalLeads = await countLeads();
     return { ok: true as const, totalLeads };
