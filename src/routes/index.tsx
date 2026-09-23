@@ -30,7 +30,8 @@ import cardsSkienThuong from "@/assets/cards-skien-thuong.png.asset.json";
 import cardsNghiepvu from "@/assets/cards-nghiepvu.png.asset.json";
 
 const EARLY_BIRD_LIMIT = 100;
-const BASE_PRICE = 200_000;
+const BASE_PRICE = 220_000;
+const DISCOUNTED_PRICE = 200_000;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -389,7 +390,7 @@ function Preorder() {
 
           <div className="mt-8 flex flex-wrap items-end gap-x-4 gap-y-2">
             <span className="font-heading text-5xl font-extrabold tracking-tight">
-              {(earlyBirdActive ? BASE_PRICE * 0.9 : BASE_PRICE).toLocaleString("vi-VN")}
+              {(earlyBirdActive ? DISCOUNTED_PRICE : BASE_PRICE).toLocaleString("vi-VN")}
               đ
             </span>
             {earlyBirdActive ? (
