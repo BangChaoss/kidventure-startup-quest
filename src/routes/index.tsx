@@ -37,21 +37,21 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "Life On Board — Board game khởi nghiệp cho học sinh cấp 2",
+        title: "Life On Board — Board game khởi nghiệp cho học sinh",
       },
       {
         name: "description",
         content:
-          "Life On Board là board game giáo dục khởi nghiệp cho học sinh cấp 2: tuyển nhân sự, ra sản phẩm, vượt biến động thị trường trong 20–30 phút. Đặt trước với ưu đãi 10% cho 100 đơn đầu.",
+          "Life On Board là board game giáo dục khởi nghiệp cho học sinh: tuyển nhân sự, ra sản phẩm, vượt biến động thị trường trong 20–30 phút. Đặt trước với ưu đãi 10% cho 100 đơn đầu.",
       },
       {
         property: "og:title",
-        content: "Life On Board — Board game khởi nghiệp cho học sinh cấp 2",
+        content: "Life On Board — Board game khởi nghiệp cho học sinh",
       },
       {
         property: "og:description",
         content:
-          "3–6 người chơi · 11+ tuổi · 20–30 phút · 132 lá bài. Đang mở bán từ 22/09/2026, ưu đãi 10% cho 100 đơn đầu.",
+          "3–6 người chơi · 11+ tuổi · 20–30 phút · 122 lá bài. Đang mở bán từ 22/09/2026, ưu đãi 10% cho 100 đơn đầu.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -112,7 +112,7 @@ function Hero() {
             Ván bài đầu tiên về khởi nghiệp của con
           </h1>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Life On Board đưa học sinh cấp 2 vào vai nhà sáng lập: tuyển nhân sự,
+            Life On Board đưa học sinh vào vai nhà sáng lập: tuyển nhân sự,
             phát triển sản phẩm và vượt qua biến động thị trường — trong một ván
             chơi 20–30 phút cùng gia đình hoặc bạn bè.
           </p>
@@ -121,7 +121,7 @@ function Hero() {
               { icon: Users, label: "3–6 người chơi" },
               { icon: CalendarCheck, label: "11+ tuổi" },
               { icon: Clock, label: "20–30 phút" },
-              { icon: Layers, label: "132 lá bài" },
+              { icon: Layers, label: "122 lá bài" },
             ].map(({ icon: Icon, label }) => (
               <div
                 key={label}
@@ -291,34 +291,9 @@ function Features() {
               <span className="font-semibold text-foreground">Về lợi ích giáo dục:</span>{" "}
               các nghiên cứu gần đây (Thái Lan 2023, Indonesia 2023, tổng quan hệ
               thống 2020) cho thấy board game hỗ trợ tích cực kỹ năng kinh tế và
-              khởi nghiệp —{" "}
-              <a
-                className="underline decoration-dotted underline-offset-2 hover:text-foreground"
-                href="https://so04.tci-thaijo.org/index.php/kkbsjournal/article/view/266754"
-                target="_blank"
-                rel="noreferrer"
-              >
-                [1]
-              </a>{" "}
-              <a
-                className="underline decoration-dotted underline-offset-2 hover:text-foreground"
-                href="https://doi.org/10.1177/07356331231209772"
-                target="_blank"
-                rel="noreferrer"
-              >
-                [2]
-              </a>{" "}
-              <a
-                className="underline decoration-dotted underline-offset-2 hover:text-foreground"
-                href="https://doi.org/10.1108/978-1-78973-507-920201005"
-                target="_blank"
-                rel="noreferrer"
-              >
-                [3]
-              </a>
-              . Phần lớn nghiên cứu thực hiện trên sinh viên nên với học sinh cấp 2,
-              hãy xem Life On Board là công cụ bổ trợ bên cạnh trải nghiệm thực tế,
-              không thay thế.
+              khởi nghiệp. Phần lớn nghiên cứu thực hiện trên sinh viên nên với học
+              sinh cấp 2, hãy xem Life On Board là công cụ bổ trợ bên cạnh trải
+              nghiệm thực tế, không thay thế.
             </p>
           </div>
         </aside>
@@ -433,7 +408,7 @@ function Preorder() {
               Đơn đặt trước gồm
             </p>
             <p className="mt-2">
-              Hộp game Life On Board · 132 lá bài (Nhân sự, Sản phẩm, Sự kiện,
+              Hộp game Life On Board · 122 lá bài (Nhân sự, Sản phẩm, Sự kiện,
               Nghiệp vụ) · bản hướng dẫn chơi tiếng Việt.
             </p>
           </div>
@@ -521,7 +496,7 @@ function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-10 text-center sm:px-6">
         <img src={logo.url} alt="Life On Board" className="h-14 w-auto" />
         <p className="max-w-md text-sm text-muted-foreground">
-          Life On Board — board game giáo dục khởi nghiệp cho học sinh cấp 2.
+          Life On Board — board game giáo dục khởi nghiệp cho học sinh.
           Chơi cùng gia đình, học cùng bạn bè.
         </p>
         <p className="text-xs text-muted-foreground">
