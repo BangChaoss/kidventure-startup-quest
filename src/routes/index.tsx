@@ -247,14 +247,12 @@ function Features() {
                 className="aspect-[3/2] w-full object-cover"
               />
               <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="font-heading text-lg font-bold text-primary">
-                    {group.name}
-                  </h3>
-                  <span className={`text-xs font-semibold ${group.accent}`}>
-                    {group.count}
-                  </span>
-                </div>
+                <h3 className="font-heading text-lg font-bold text-primary">
+                  {group.name}
+                </h3>
+                <span className={`mt-0.5 text-xs font-semibold ${group.accent}`}>
+                  {group.count}
+                </span>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {group.description}
                 </p>
