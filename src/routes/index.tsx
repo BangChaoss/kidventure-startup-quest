@@ -291,34 +291,9 @@ function Features() {
               <span className="font-semibold text-foreground">Về lợi ích giáo dục:</span>{" "}
               các nghiên cứu gần đây (Thái Lan 2023, Indonesia 2023, tổng quan hệ
               thống 2020) cho thấy board game hỗ trợ tích cực kỹ năng kinh tế và
-              khởi nghiệp —{" "}
-              <a
-                className="underline decoration-dotted underline-offset-2 hover:text-foreground"
-                href="https://so04.tci-thaijo.org/index.php/kkbsjournal/article/view/266754"
-                target="_blank"
-                rel="noreferrer"
-              >
-                [1]
-              </a>{" "}
-              <a
-                className="underline decoration-dotted underline-offset-2 hover:text-foreground"
-                href="https://doi.org/10.1177/07356331231209772"
-                target="_blank"
-                rel="noreferrer"
-              >
-                [2]
-              </a>{" "}
-              <a
-                className="underline decoration-dotted underline-offset-2 hover:text-foreground"
-                href="https://doi.org/10.1108/978-1-78973-507-920201005"
-                target="_blank"
-                rel="noreferrer"
-              >
-                [3]
-              </a>
-              . Phần lớn nghiên cứu thực hiện trên sinh viên nên với học sinh cấp 2,
-              hãy xem Life On Board là công cụ bổ trợ bên cạnh trải nghiệm thực tế,
-              không thay thế.
+              khởi nghiệp. Phần lớn nghiên cứu thực hiện trên sinh viên nên với học
+              sinh cấp 2, hãy xem Life On Board là công cụ bổ trợ bên cạnh trải
+              nghiệm thực tế, không thay thế.
             </p>
           </div>
         </aside>
