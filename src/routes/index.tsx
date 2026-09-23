@@ -500,34 +500,7 @@ function SiteFooter() {
           Chơi cùng gia đình, học cùng bạn bè.
         </p>
         <p className="text-xs text-muted-foreground">
-          © 2026 Life On Board. Nghiên cứu trích dẫn:{" "}
-          <a
-            className="underline decoration-dotted underline-offset-2 hover:text-foreground"
-            href="https://so04.tci-thaijo.org/index.php/kkbsjournal/article/view/266754"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Thái Lan 2023
-          </a>
-          {" · "}
-          <a
-            className="underline decoration-dotted underline-offset-2 hover:text-foreground"
-            href="https://doi.org/10.1177/07356331231209772"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Indonesia 2023
-          </a>
-          {" · "}
-          <a
-            className="underline decoration-dotted underline-offset-2 hover:text-foreground"
-            href="https://doi.org/10.1108/978-1-78973-507-920201005"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Tổng quan 2020
-          </a>
-          .
+          © 2026 Life On Board.
         </p>
       </div>
     </footer>
