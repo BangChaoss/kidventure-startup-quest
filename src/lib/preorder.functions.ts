@@ -90,6 +90,11 @@ export const submitPreorderLead = createServerFn({ method: "POST" })
       console.error("preorder insert failed", error.message);
       throw new Error("Không lưu được đơn, vui lòng thử lại sau ít phút.");
     }
+    try {
+      await appendToSheet(data);
+    } catch (e) {
+      console.error("sheets sync error", e);
+    }
     const totalLeads = await countLeads();
     return { ok: true as const, totalLeads };
   });
