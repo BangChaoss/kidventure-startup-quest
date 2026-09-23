@@ -50,7 +50,7 @@ async function appendToSheet(data: LeadInput) {
     console.error("sheets sync skipped: missing connector credentials");
     return;
   }
-  const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SHEET_ID}/values/DonDatTruoc!A:E:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
+  const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SHEET_ID}/values/DonDatTruoc!A:E:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
   const res = await fetch(url, {
     method: "POST",
     headers: {
