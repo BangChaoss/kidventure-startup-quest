@@ -112,7 +112,7 @@ function Hero() {
             Ván bài đầu tiên về khởi nghiệp của con
           </h1>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Life On Board đưa học sinh cấp 2 vào vai nhà sáng lập: tuyển nhân sự,
+            Life On Board đưa học sinh vào vai nhà sáng lập: tuyển nhân sự,
             phát triển sản phẩm và vượt qua biến động thị trường — trong một ván
             chơi 20–30 phút cùng gia đình hoặc bạn bè.
           </p>
@@ -121,7 +121,7 @@ function Hero() {
               { icon: Users, label: "3–6 người chơi" },
               { icon: CalendarCheck, label: "11+ tuổi" },
               { icon: Clock, label: "20–30 phút" },
-              { icon: Layers, label: "132 lá bài" },
+              { icon: Layers, label: "122 lá bài" },
             ].map(({ icon: Icon, label }) => (
               <div
                 key={label}
