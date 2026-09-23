@@ -37,21 +37,21 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "Life On Board — Board game khởi nghiệp cho học sinh cấp 2",
+        title: "Life On Board — Board game khởi nghiệp cho học sinh",
       },
       {
         name: "description",
         content:
-          "Life On Board là board game giáo dục khởi nghiệp cho học sinh cấp 2: tuyển nhân sự, ra sản phẩm, vượt biến động thị trường trong 20–30 phút. Đặt trước với ưu đãi 10% cho 100 đơn đầu.",
+          "Life On Board là board game giáo dục khởi nghiệp cho học sinh: tuyển nhân sự, ra sản phẩm, vượt biến động thị trường trong 20–30 phút. Đặt trước với ưu đãi 10% cho 100 đơn đầu.",
       },
       {
         property: "og:title",
-        content: "Life On Board — Board game khởi nghiệp cho học sinh cấp 2",
+        content: "Life On Board — Board game khởi nghiệp cho học sinh",
       },
       {
         property: "og:description",
         content:
-          "3–6 người chơi · 11+ tuổi · 20–30 phút · 132 lá bài. Đang mở bán từ 22/09/2026, ưu đãi 10% cho 100 đơn đầu.",
+          "3–6 người chơi · 11+ tuổi · 20–30 phút · 122 lá bài. Đang mở bán từ 22/09/2026, ưu đãi 10% cho 100 đơn đầu.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
