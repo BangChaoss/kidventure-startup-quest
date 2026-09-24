@@ -150,7 +150,7 @@ function Hero() {
         <div className="relative mx-auto w-full max-w-md">
           <div className="absolute inset-6 -z-10 rounded-4xl bg-secondary" aria-hidden />
           <img
-            src={heroBox.url}
+            src={boxMockup.url}
             alt="Hộp board game Life On Board"
             className="w-full rounded-2xl object-contain drop-shadow-xl"
           />
