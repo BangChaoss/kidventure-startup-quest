@@ -22,7 +22,7 @@ import {
   getPreorderCount,
   submitPreorderLead,
 } from "@/lib/preorder.functions";
-import heroBox from "@/assets/hero-box.png.asset.json";
+import boxMockup from "@/assets/box-mockup.png.asset.json";
 import logo from "@/assets/logo.png.asset.json";
 import cardsNhansu from "@/assets/cards-nhansu.png.asset.json";
 import cardsSanpham from "@/assets/cards-sanpham.png.asset.json";
