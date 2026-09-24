@@ -51,7 +51,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "3–6 người chơi · 11+ tuổi · 20–30 phút · 122 lá bài. Đang mở bán từ 22/09/2026, ưu đãi 10% cho 100 đơn đầu.",
+          "3–6 người chơi · 11+ tuổi · 20–30 phút · 132 lá bài. Đang mở bán từ 19/10/2026, ưu đãi 10% cho 100 đơn đầu.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -121,7 +121,7 @@ function Hero() {
               { icon: Users, label: "3–6 người chơi" },
               { icon: CalendarCheck, label: "11+ tuổi" },
               { icon: Clock, label: "20–30 phút" },
-              { icon: Layers, label: "122 lá bài" },
+              { icon: Layers, label: "132 lá bài" },
             ].map(({ icon: Icon, label }) => (
               <div
                 key={label}
@@ -144,7 +144,7 @@ function Hero() {
             </Button>
           </div>
           <p className="mt-4 text-xs text-muted-foreground">
-            Đang mở bán từ 22/09/2026. Chưa thu thanh toán ở bước đặt trước.
+            Đang mở bán từ 19/10/2026. Chưa thu thanh toán ở bước đặt trước.
           </p>
         </div>
         <div className="relative mx-auto w-full max-w-md">
@@ -390,7 +390,7 @@ function Preorder() {
             <li className="flex items-start gap-2.5">
               <CalendarCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" aria-hidden />
               <span>
-                Mở bán chính thức từ <span className="font-semibold">22/09/2026</span> —
+                Mở bán chính thức từ <span className="font-semibold">19/10/2026</span> —
                 đang nhận đặt trước.
               </span>
             </li>
@@ -408,7 +408,7 @@ function Preorder() {
               Đơn đặt trước gồm
             </p>
             <p className="mt-2">
-              Hộp game Life On Board · 122 lá bài (Nhân sự, Sản phẩm, Sự kiện,
+              Hộp game Life On Board · 132 lá bài (Nhân sự, Sản phẩm, Sự kiện,
               Nghiệp vụ) · bản hướng dẫn chơi tiếng Việt.
             </p>
           </div>
