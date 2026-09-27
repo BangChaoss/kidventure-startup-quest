@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import logoAsset from "@/assets/logo.png.asset.json";
+import { logoUrl } from "@/lib/assets";
 
 // ============================================================
 //  QR REDIRECT DESTINATION — đổi đường link đích tại đây
@@ -32,7 +32,7 @@ function QrRedirect() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-6 text-center">
       <img
-        src={logoAsset.url}
+        src={logoUrl}
         alt="Life On Board"
         className="h-28 w-auto rounded-2xl shadow-lg"
       />
