@@ -25,13 +25,23 @@ const leadSchema = z.object({
 
 export type LeadInput = z.infer<typeof leadSchema>;
 
+// ---------------------------------------------------------------------------
+// Đếm số đơn từ Supabase (fail-safe: trả về 0 nếu chưa cấu hình hoặc lỗi)
+// ---------------------------------------------------------------------------
 async function countLeads(): Promise<number> {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { count, error } = await supabaseAdmin
-    .from("preorder_leads")
-    .select("*", { count: "exact", head: true });
-  if (error) return 0;
-  return count ?? 0;
+  try {
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+    const { count, error } = await supabaseAdmin
+      .from("preorder_leads")
+      .select("*", { count: "exact", head: true });
+    if (error) return 0;
+    return count ?? 0;
+  } catch {
+    // Supabase chưa cấu hình (thiếu SUPABASE_SERVICE_ROLE_KEY), trả về 0 an toàn
+    return 0;
+  }
 }
 
 export const getPreorderCount = createServerFn({ method: "GET" }).handler(
@@ -41,60 +51,80 @@ export const getPreorderCount = createServerFn({ method: "GET" }).handler(
   },
 );
 
-const SHEET_ID = "14SBssgusTJkNbx3_Pe-gzDnDPG4AydlP-7P5isxJd_A";
-
-async function appendToSheet(data: LeadInput) {
-  const lovableKey = process.env["LOVABLE_API_KEY"];
-  const sheetsKey = process.env["GOOGLE_SHEETS_API_KEY"];
-  if (!lovableKey || !sheetsKey) {
-    console.error("sheets sync skipped: missing connector credentials");
-    return;
+// ---------------------------------------------------------------------------
+// Ghi dữ liệu vào Google Sheet qua Google Apps Script Web App
+// - Gọi từ server-side (Node.js runtime trên Vercel) → 100% không bị CORS
+// - URL Web App được bảo mật trong biến môi trường GOOGLE_SCRIPT_URL
+// ---------------------------------------------------------------------------
+async function appendToSheet(data: LeadInput): Promise<void> {
+  const scriptUrl = process.env["GOOGLE_SCRIPT_URL"];
+  if (!scriptUrl) {
+    console.error("sheets sync skipped: missing GOOGLE_SCRIPT_URL env var");
+    throw new Error(
+      "Hệ thống chưa cấu hình kết nối Google Sheet (GOOGLE_SCRIPT_URL).",
+    );
   }
-  const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SHEET_ID}/values/DonDatTruoc!A:E:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${lovableKey}`,
-      "X-Connection-Api-Key": sheetsKey,
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({
-      values: [
-        [
-          new Date().toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }),
-          data.fullName,
-          data.email,
-          data.phone,
-          data.quantity,
-        ],
-      ],
+
+  const payload = {
+    createdAt: new Date().toLocaleString("vi-VN", {
+      timeZone: "Asia/Ho_Chi_Minh",
     }),
+    fullName: data.fullName,
+    email: data.email,
+    phone: data.phone,
+    quantity: data.quantity,
+  };
+
+  const res = await fetch(scriptUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    // Google Apps Script trả về 302 redirect tới URL cuối cùng; cần follow
+    redirect: "follow",
   });
+
   if (!res.ok) {
     const body = await res.text();
     console.error(`sheets append failed [${res.status}]: ${body}`);
+    throw new Error("Không thể ghi dữ liệu vào Google Sheet.");
+  }
+
+  // Google Apps Script luôn trả về 200, nhưng body có thể chứa status error
+  const result = await res.json().catch(() => null);
+  if (result && result.status === "error") {
+    console.error("Google Apps Script error:", result.message);
+    throw new Error(result.message || "Lỗi từ Google Apps Script.");
   }
 }
 
+// ---------------------------------------------------------------------------
+// Server function chính: tiếp nhận form, ghi Sheet + Supabase (fail-safe)
+// ---------------------------------------------------------------------------
 export const submitPreorderLead = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => leadSchema.parse(data))
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("preorder_leads").insert({
-      full_name: data.fullName,
-      email: data.email,
-      phone: data.phone,
-      quantity: data.quantity,
-    });
-    if (error) {
-      console.error("preorder insert failed", error.message);
-      throw new Error("Không lưu được đơn, vui lòng thử lại sau ít phút.");
-    }
+    // 1. Ghi vào Google Sheet (bắt buộc thành công, đây là nguồn dữ liệu chính)
+    await appendToSheet(data);
+
+    // 2. Lưu bản sao vào Supabase (fail-safe: không làm crash đơn hàng nếu lỗi)
     try {
-      await appendToSheet(data);
+      const { supabaseAdmin } = await import(
+        "@/integrations/supabase/client.server"
+      );
+      const { error } = await supabaseAdmin.from("preorder_leads").insert({
+        full_name: data.fullName,
+        email: data.email,
+        phone: data.phone,
+        quantity: data.quantity,
+      });
+      if (error) {
+        console.warn("preorder supabase backup failed (non-fatal):", error.message);
+      }
     } catch (e) {
-      console.error("sheets sync error", e);
+      // Supabase chưa cấu hình hoặc lỗi kết nối — chỉ ghi log, không chặn đơn
+      console.warn("preorder supabase backup skipped (non-fatal):", e);
     }
+
     const totalLeads = await countLeads();
     return { ok: true as const, totalLeads };
   });
