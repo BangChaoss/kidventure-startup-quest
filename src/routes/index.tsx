@@ -90,9 +90,6 @@ function SiteHeader() {
           <a href="#cach-choi" className="transition-colors hover:text-foreground">
             Cách chơi
           </a>
-          <a href="#pre-order" className="transition-colors hover:text-foreground">
-            Đặt trước
-          </a>
         </nav>
         <Button asChild className="bg-accent font-semibold text-accent-foreground hover:bg-accent/90">
           <a href="#pre-order">Đặt trước</a>
