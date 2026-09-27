@@ -22,12 +22,14 @@ import {
   getPreorderCount,
   submitPreorderLead,
 } from "@/lib/preorder.functions";
-import boxMockup from "@/assets/box-mockup.png.asset.json";
-import logo from "@/assets/logo.png.asset.json";
-import cardsNhansu from "@/assets/cards-nhansu.png.asset.json";
-import cardsSanpham from "@/assets/cards-sanpham.png.asset.json";
-import cardsSkienThuong from "@/assets/cards-skien-thuong.png.asset.json";
-import cardsNghiepvu from "@/assets/cards-nghiepvu.png.asset.json";
+import {
+  boxMockupUrl,
+  cardsNhansuUrl,
+  cardsNghiepvuUrl,
+  cardsSanphamUrl,
+  cardsSkienThuongUrl,
+  logoUrl,
+} from "@/lib/assets";
 
 const EARLY_BIRD_LIMIT = 100;
 const BASE_PRICE = 220_000;
@@ -79,7 +81,7 @@ function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <a href="#top" className="flex items-center gap-2.5">
-          <img src={logo.url} alt="Logo Life On Board" className="h-10 w-auto" />
+          <img src={logoUrl} alt="Logo Life On Board" className="h-10 w-auto" />
           <span className="font-heading text-sm font-extrabold uppercase tracking-wide text-primary sm:text-base">
             Life On Board
           </span>
@@ -150,7 +152,7 @@ function Hero() {
         <div className="relative mx-auto w-full max-w-md">
           <div className="absolute inset-6 -z-10 rounded-4xl bg-secondary" aria-hidden />
           <img
-            src={boxMockup.url}
+            src={boxMockupUrl}
             alt="Hộp board game Life On Board"
             className="w-full rounded-2xl object-contain drop-shadow-xl"
           />
@@ -162,7 +164,7 @@ function Hero() {
 
 const cardGroups = [
   {
-    image: cardsNhansu.url,
+    image: cardsNhansuUrl,
     name: "Nhân sự",
     count: "54 lá · 5 loại nhân viên",
     description:
@@ -170,7 +172,7 @@ const cardGroups = [
     accent: "text-brand-green",
   },
   {
-    image: cardsSanpham.url,
+    image: cardsSanphamUrl,
     name: "Sản phẩm",
     count: "38 lá · 13 dòng sản phẩm",
     description:
@@ -178,7 +180,7 @@ const cardGroups = [
     accent: "text-brand-yellow",
   },
   {
-    image: cardsSkienThuong.url,
+    image: cardsSkienThuongUrl,
     name: "Sự kiện",
     count: "20 lá · 10 thường + 10 đặc biệt",
     description:
@@ -186,7 +188,7 @@ const cardGroups = [
     accent: "text-brand-red",
   },
   {
-    image: cardsNghiepvu.url,
+    image: cardsNghiepvuUrl,
     name: "Nghiệp vụ",
     count: "20 lá · 6 loại thẻ",
     description:
@@ -494,7 +496,7 @@ function SiteFooter() {
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-10 text-center sm:px-6">
-        <img src={logo.url} alt="Life On Board" className="h-14 w-auto" />
+        <img src={logoUrl} alt="Life On Board" className="h-14 w-auto" />
         <p className="max-w-md text-sm text-muted-foreground">
           Life On Board — board game giáo dục khởi nghiệp cho học sinh.
           Chơi cùng gia đình, học cùng bạn bè.
