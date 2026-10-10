@@ -54,8 +54,8 @@ export function trackLeadConversion(data: LeadConversionData): void {
  * Component chèn thẻ script theo dõi GA4 và Meta Pixel nếu biến môi trường được cấu hình
  */
 export function AnalyticsScripts(): ReactNode {
-  const gaId = (import.meta.env.VITE_GA4_ID || "").trim();
-  const pixelId = (import.meta.env.VITE_META_PIXEL_ID || "").trim();
+  const gaId = ((import.meta.env["VITE_GA4_ID"] as string | undefined) || "").trim();
+  const pixelId = ((import.meta.env["VITE_META_PIXEL_ID"] as string | undefined) || "").trim();
 
   return (
     <>
