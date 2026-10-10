@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 declare global {
   interface Window {
@@ -109,4 +109,24 @@ export function AnalyticsScripts(): ReactNode {
       ) : null}
     </>
   );
+}
+
+/**
+ * Component client-side kích hoạt sự kiện PageView khi React hydrate
+ */
+export function AnalyticsClientTracker(): null {
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const pixelId = ((import.meta.env["VITE_META_PIXEL_ID"] as string | undefined) || "").trim();
+      if (pixelId && window.fbq) {
+        try {
+          window.fbq("track", "PageView");
+        } catch (e) {
+          console.warn("Meta Pixel PageView client error:", e);
+        }
+      }
+    }
+  }, []);
+
+  return null;
 }
