@@ -1,0 +1,101 @@
+import type { ReactNode } from "react";
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    fbq?: (...args: unknown[]) => void;
+    _fbq?: unknown;
+  }
+}
+
+export interface LeadConversionData {
+  value: number;
+  quantity: number;
+  email?: string;
+  phone?: string;
+}
+
+/**
+ * Bắn sự kiện chuyển đổi (Conversion Event) tới GA4 và Meta Pixel khi khách đặt hàng thành công
+ */
+export function trackLeadConversion(data: LeadConversionData): void {
+  if (typeof window === "undefined") return;
+
+  // 1. Google Analytics 4: generate_lead
+  if (window.gtag) {
+    try {
+      window.gtag("event", "generate_lead", {
+        currency: "VND",
+        value: data.value,
+        quantity: data.quantity,
+      });
+    } catch (e) {
+      console.warn("GA4 event error:", e);
+    }
+  }
+
+  // 2. Meta Pixel: Lead
+  if (window.fbq) {
+    try {
+      window.fbq("track", "Lead", {
+        currency: "VND",
+        value: data.value,
+        content_name: "Life On Board Preorder",
+        num_items: data.quantity,
+      });
+    } catch (e) {
+      console.warn("Meta Pixel event error:", e);
+    }
+  }
+}
+
+/**
+ * Component chèn thẻ script theo dõi GA4 và Meta Pixel nếu biến môi trường được cấu hình
+ */
+export function AnalyticsScripts(): ReactNode {
+  const gaId = (import.meta.env.VITE_GA4_ID || "").trim();
+  const pixelId = (import.meta.env.VITE_META_PIXEL_ID || "").trim();
+
+  return (
+    <>
+      {gaId ? (
+        <>
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+          />
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${gaId}');
+              `,
+            }}
+          />
+        </>
+      ) : null}
+
+      {pixelId ? (
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              !function(f,b,e,v,n,t,s)
+              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+              n.queue=[];t=b.createElement(e);t.async=!0;
+              t.src=v;s=b.getElementsByTagName(e)[0];
+              s.parentNode.insertBefore(t,s)}(window, document,'script',
+              'https://connect.facebook.net/en_US/fbevents.js');
+              fbq('init', '${pixelId}');
+              fbq('track', 'PageView');
+            `,
+          }}
+        />
+      ) : null}
+    </>
+  );
+}

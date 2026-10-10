@@ -14,14 +14,24 @@ import {
   CalendarCheck,
   BadgePercent,
   ScrollText,
+  CheckCircle2,
+  PhoneCall,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import {
   getPreorderCount,
   submitPreorderLead,
 } from "@/lib/preorder.functions";
+import { trackLeadConversion } from "@/lib/analytics";
 import {
   boxMockupUrl,
   cardsNhansuUrl,
@@ -56,7 +66,9 @@ export const Route = createFileRoute("/")({
           "3–6 người chơi · 11+ tuổi · 20–30 phút · 132 lá bài. Đang mở bán từ 19/10/2026, ưu đãi 10% cho 100 đơn đầu.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: boxMockupUrl },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: boxMockupUrl },
     ],
   }),
   component: Index,
@@ -310,6 +322,14 @@ function Preorder() {
     phone: "",
     quantity: "1",
   });
+  const [successOrder, setSuccessOrder] = useState<{
+    fullName: string;
+    email: string;
+    phone: string;
+    quantity: number;
+    totalPrice: number;
+    isDiscounted: boolean;
+  } | null>(null);
 
   const { data: countData } = useQuery({
     queryKey: ["preorder-count"],
@@ -326,7 +346,28 @@ function Preorder() {
       phone: string;
       quantity: number;
     }) => submitLead({ data: input }),
-    onSuccess: (result) => {
+    onSuccess: (result, variables) => {
+      const unitPrice = earlyBirdActive ? DISCOUNTED_PRICE : BASE_PRICE;
+      const totalPrice = unitPrice * variables.quantity;
+
+      // 1. Bắn sự kiện chuyển đổi sang GA4 và Meta Pixel
+      trackLeadConversion({
+        value: totalPrice,
+        quantity: variables.quantity,
+        email: variables.email,
+        phone: variables.phone,
+      });
+
+      // 2. Kích hoạt Popup chúc mừng & chi tiết đơn
+      setSuccessOrder({
+        fullName: variables.fullName,
+        email: variables.email,
+        phone: variables.phone,
+        quantity: variables.quantity,
+        totalPrice,
+        isDiscounted: earlyBirdActive,
+      });
+
       toast.success(
         `Đã ghi nhận đơn của bạn! Chúng tôi sẽ liên hệ qua điện thoại/email để chốt đơn.`,
       );
@@ -485,6 +526,80 @@ function Preorder() {
           </p>
         </form>
       </div>
+
+      <Dialog
+        open={successOrder !== null}
+        onOpenChange={(open) => {
+          if (!open) setSuccessOrder(null);
+        }}
+      >
+        <DialogContent className="max-w-md p-6 sm:p-7">
+          <DialogHeader className="text-center sm:text-center items-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-950/40 dark:text-green-400">
+              <CheckCircle2 className="h-8 w-8" />
+            </div>
+            <DialogTitle className="mt-3 font-heading text-2xl font-extrabold text-foreground">
+              Đặt trước thành công!
+            </DialogTitle>
+            <DialogDescription className="mt-1 text-sm text-muted-foreground">
+              Cảm ơn bạn đã lựa chọn Life On Board. Đơn hàng của bạn đã được ghi nhận trên hệ thống.
+            </DialogDescription>
+          </DialogHeader>
+
+          {successOrder ? (
+            <div className="mt-4 space-y-3.5">
+              <div className="rounded-2xl border border-border bg-muted/40 p-4 text-sm space-y-2.5">
+                <div className="flex justify-between items-center text-xs uppercase tracking-wider font-bold text-muted-foreground border-b border-border/60 pb-2">
+                  <span>Thông tin đơn hàng</span>
+                  {successOrder.isDiscounted ? (
+                    <span className="text-brand-yellow font-extrabold normal-case bg-primary px-2 py-0.5 rounded-full text-[11px]">
+                      Ưu đãi 10% Early Bird
+                    </span>
+                  ) : null}
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Khách hàng:</span>
+                  <span className="font-semibold text-foreground">{successOrder.fullName}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Số điện thoại:</span>
+                  <span className="font-semibold text-foreground">{successOrder.phone}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Email:</span>
+                  <span className="font-medium text-foreground">{successOrder.email}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Số lượng:</span>
+                  <span className="font-semibold text-foreground">{successOrder.quantity} bộ</span>
+                </div>
+                <div className="flex justify-between items-baseline pt-2 border-t border-border/60">
+                  <span className="text-muted-foreground font-semibold">Tạm tính:</span>
+                  <span className="font-heading text-xl font-extrabold text-primary">
+                    {successOrder.totalPrice.toLocaleString("vi-VN")}đ
+                  </span>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-primary/20 bg-primary/5 p-3.5 text-xs text-foreground/90 flex items-start gap-2.5">
+                <PhoneCall className="h-4 w-4 shrink-0 text-primary mt-0.5" />
+                <p className="leading-relaxed">
+                  Đội ngũ Life On Board sẽ liên hệ qua điện thoại hoặc Zalo trong vòng <strong>24 giờ</strong> để xác nhận và thông báo lịch giao hàng. Chưa thu phí ở bước này.
+                </p>
+              </div>
+
+              <Button
+                type="button"
+                className="w-full mt-2 bg-accent text-accent-foreground font-bold hover:bg-accent/90"
+                size="lg"
+                onClick={() => setSuccessOrder(null)}
+              >
+                Đã hiểu & Tiếp tục xem trang
+              </Button>
+            </div>
+          ) : null}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
