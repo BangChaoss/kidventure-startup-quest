@@ -42,8 +42,8 @@ import {
 } from "@/lib/assets";
 
 const EARLY_BIRD_LIMIT = 100;
-const BASE_PRICE = 220_000;
-const DISCOUNTED_PRICE = 200_000;
+const BASE_PRICE = 300_000;
+const DISCOUNTED_PRICE = 249_000;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -420,7 +420,7 @@ function Preorder() {
             <li className="flex items-start gap-2.5">
               <BadgePercent className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" aria-hidden />
               <span>
-                Giảm 10% cho {EARLY_BIRD_LIMIT} đơn đầu tiên —{" "}
+                Giảm 17% cho {EARLY_BIRD_LIMIT} đơn đầu tiên —{" "}
                 <span className="font-semibold">
                   còn {earlyBirdLeft} suất ưu đãi
                 </span>
