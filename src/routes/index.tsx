@@ -54,7 +54,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Life On Board là board game giáo dục khởi nghiệp cho học sinh: tuyển nhân sự, ra sản phẩm, vượt biến động thị trường trong 20–30 phút. Đặt trước với ưu đãi 10% cho 100 đơn đầu.",
+          "Life On Board là board game giáo dục khởi nghiệp cho học sinh: tuyển nhân sự, ra sản phẩm, vượt biến động thị trường trong 20–30 phút. Đặt trước với ưu đãi 17% cho 100 đơn đầu.",
       },
       {
         property: "og:title",
@@ -63,7 +63,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "3–6 người chơi · 11+ tuổi · 20–30 phút · 132 lá bài. Đang mở bán từ 19/10/2026, ưu đãi 10% cho 100 đơn đầu.",
+          "3–6 người chơi · 11+ tuổi · 20–30 phút · 132 lá bài. Đang mở bán từ 19/10/2026, ưu đãi 17% cho 100 đơn đầu.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: boxMockupUrl },
@@ -151,7 +151,7 @@ function Hero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="bg-accent text-base font-bold text-accent-foreground hover:bg-accent/90">
               <a href="#pre-order" onClick={() => trackInitiateCheckout("hero_cta")}>
-                Đặt trước — ưu đãi 10% cho 100 đơn đầu
+                Đặt trước — ưu đãi 17% cho 100 đơn đầu
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-primary/30 text-base font-semibold text-primary hover:bg-secondary">
@@ -373,7 +373,9 @@ function Preorder() {
       });
 
       toast.success(
-        `Đã ghi nhận đơn của bạn! Chúng tôi sẽ liên hệ qua điện thoại/email để chốt đơn.`,
+        earlyBirdActive
+          ? `Đã ghi nhận đơn của bạn với ưu đãi 17% Early Bird! Chúng tôi sẽ liên hệ qua điện thoại/email để chốt đơn.`
+          : `Đã ghi nhận đơn của bạn! Chúng tôi sẽ liên hệ qua điện thoại/email để chốt đơn.`,
       );
       setForm({ fullName: "", email: "", phone: "", quantity: "1" });
       queryClient.setQueryData(["preorder-count"], {
@@ -557,7 +559,7 @@ function Preorder() {
                   <span>Thông tin đơn hàng</span>
                   {successOrder.isDiscounted ? (
                     <span className="text-brand-yellow font-extrabold normal-case bg-primary px-2 py-0.5 rounded-full text-[11px]">
-                      Ưu đãi 10% Early Bird
+                      Ưu đãi 17% Early Bird
                     </span>
                   ) : null}
                 </div>
