@@ -51,6 +51,37 @@ export function trackLeadConversion(data: LeadConversionData): void {
 }
 
 /**
+ * Bắn sự kiện Micro-conversion (Click CTA Đặt trước) tới GA4 và Meta Pixel
+ */
+export function trackInitiateCheckout(source: "header_cta" | "hero_cta" | string): void {
+  if (typeof window === "undefined") return;
+
+  // 1. Google Analytics 4: begin_checkout
+  if (window.gtag) {
+    try {
+      window.gtag("event", "begin_checkout", {
+        event_category: "engagement",
+        event_label: source,
+      });
+    } catch (e) {
+      console.warn("GA4 begin_checkout event error:", e);
+    }
+  }
+
+  // 2. Meta Pixel: InitiateCheckout
+  if (window.fbq) {
+    try {
+      window.fbq("track", "InitiateCheckout", {
+        content_name: "Life On Board Preorder CTA",
+        content_category: source,
+      });
+    } catch (e) {
+      console.warn("Meta Pixel InitiateCheckout event error:", e);
+    }
+  }
+}
+
+/**
  * Component chèn thẻ script theo dõi GA4 và Meta Pixel nếu biến môi trường được cấu hình
  */
 export function AnalyticsScripts(): ReactNode {

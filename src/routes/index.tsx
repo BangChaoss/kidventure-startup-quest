@@ -31,7 +31,7 @@ import {
   getPreorderCount,
   submitPreorderLead,
 } from "@/lib/preorder.functions";
-import { trackLeadConversion } from "@/lib/analytics";
+import { trackLeadConversion, trackInitiateCheckout } from "@/lib/analytics";
 import {
   boxMockupUrl,
   cardsNhansuUrl,
@@ -104,7 +104,9 @@ function SiteHeader() {
           </a>
         </nav>
         <Button asChild className="bg-accent font-semibold text-accent-foreground hover:bg-accent/90">
-          <a href="#pre-order">Đặt trước</a>
+          <a href="#pre-order" onClick={() => trackInitiateCheckout("header_cta")}>
+            Đặt trước
+          </a>
         </Button>
       </div>
     </header>
@@ -148,7 +150,9 @@ function Hero() {
           </dl>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="bg-accent text-base font-bold text-accent-foreground hover:bg-accent/90">
-              <a href="#pre-order">Đặt trước — ưu đãi 10% cho 100 đơn đầu</a>
+              <a href="#pre-order" onClick={() => trackInitiateCheckout("hero_cta")}>
+                Đặt trước — ưu đãi 10% cho 100 đơn đầu
+              </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-primary/30 text-base font-semibold text-primary hover:bg-secondary">
               <a href="#cach-choi">Xem cách chơi</a>
