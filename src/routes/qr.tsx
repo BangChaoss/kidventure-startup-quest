@@ -37,7 +37,7 @@ function QrRedirect() {
         className="h-28 w-auto rounded-2xl shadow-lg"
       />
       <p className="max-w-xs font-body text-sm font-medium text-muted-foreground">
-        Đang chuyển hướng đến Hướng dẫn chơi Life on Board…
+        Đang chuyển hướng đến Luật chơi Life on Board…
       </p>
       <div
         aria-label="Đang tải"

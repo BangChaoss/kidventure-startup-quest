@@ -94,8 +94,8 @@ function SiteHeader() {
           </span>
         </a>
         <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
-          <a href="#cach-choi" className="transition-colors hover:text-foreground">
-            Cách chơi
+          <a href="#luat-choi" className="transition-colors hover:text-foreground">
+            Luật chơi
           </a>
         </nav>
         <Button asChild className="bg-accent font-semibold text-accent-foreground hover:bg-accent/90">
@@ -150,7 +150,7 @@ function Hero() {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-primary/30 text-base font-semibold text-primary hover:bg-secondary">
-              <a href="#cach-choi">Xem cách chơi</a>
+              <a href="#luat-choi">Xem luật chơi</a>
             </Button>
           </div>
           <p className="mt-4 text-xs text-muted-foreground">
@@ -230,11 +230,12 @@ const skills = [
 
 function Features() {
   return (
-    <section id="cach-choi" className="border-y border-border bg-card">
+    <section id="luat-choi" className="relative border-y border-border bg-card">
+      <span id="cach-choi" className="sr-only" aria-hidden />
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
         <div className="max-w-2xl">
           <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
-            Cách chơi
+            Luật chơi
           </p>
           <h2 className="mt-3 font-heading text-3xl font-extrabold text-primary sm:text-4xl">
             Bốn bộ bài, một thị trường sống động
@@ -429,7 +430,7 @@ function Preorder() {
             </p>
             <p className="mt-2">
               Hộp game Life On Board · 132 lá bài (Nhân sự, Sản phẩm, Sự kiện,
-              Nghiệp vụ) · bản hướng dẫn chơi tiếng Việt.
+              Nghiệp vụ) · bản luật chơi tiếng Việt.
             </p>
           </div>
         </div>
