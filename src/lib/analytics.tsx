@@ -41,7 +41,7 @@ export function trackLeadConversion(data: LeadConversionData): void {
       window.fbq("track", "Lead", {
         currency: "VND",
         value: data.value,
-        content_name: "Life On Board Preorder",
+        content_name: "Life On Board Order",
         num_items: data.quantity,
       });
     } catch (e) {
@@ -51,7 +51,7 @@ export function trackLeadConversion(data: LeadConversionData): void {
 }
 
 /**
- * Bắn sự kiện Micro-conversion (Click CTA Đặt trước) tới GA4 và Meta Pixel
+ * Bắn sự kiện Micro-conversion (Click CTA Đặt mua) tới GA4 và Meta Pixel
  */
 export function trackInitiateCheckout(source: "header_cta" | "hero_cta" | string): void {
   if (typeof window === "undefined") return;
@@ -72,7 +72,7 @@ export function trackInitiateCheckout(source: "header_cta" | "hero_cta" | string
   if (window.fbq) {
     try {
       window.fbq("track", "InitiateCheckout", {
-        content_name: "Life On Board Preorder CTA",
+        content_name: "Life On Board Order CTA",
         content_category: source,
       });
     } catch (e) {

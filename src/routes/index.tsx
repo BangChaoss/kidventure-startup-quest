@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import {
@@ -12,10 +12,10 @@ import {
   Zap,
   Handshake,
   CalendarCheck,
-  BadgePercent,
   ScrollText,
   CheckCircle2,
   PhoneCall,
+  Truck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,10 +27,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import {
-  getPreorderCount,
-  submitPreorderLead,
-} from "@/lib/preorder.functions";
+import { submitPreorderLead } from "@/lib/preorder.functions";
 import { trackLeadConversion, trackInitiateCheckout } from "@/lib/analytics";
 import {
   boxMockupUrl,
@@ -41,9 +38,7 @@ import {
   logoUrl,
 } from "@/lib/assets";
 
-const EARLY_BIRD_LIMIT = 100;
-const BASE_PRICE = 300_000;
-const DISCOUNTED_PRICE = 249_000;
+const PRICE = 300_000;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -54,7 +49,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Life On Board là board game giáo dục khởi nghiệp cho học sinh: tuyển nhân sự, ra sản phẩm, vượt biến động thị trường trong 20–30 phút. Đặt trước với ưu đãi 17% cho 100 đơn đầu.",
+          "Life On Board là board game giáo dục khởi nghiệp cho học sinh: tuyển nhân sự, ra sản phẩm, vượt biến động thị trường trong 20–30 phút. Đặt mua ngay hôm nay.",
       },
       {
         property: "og:title",
@@ -63,7 +58,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "3–6 người chơi · 11+ tuổi · 20–30 phút · 132 lá bài. Đang mở bán từ 19/10/2026, ưu đãi 17% cho 100 đơn đầu.",
+          "3–6 người chơi · 11+ tuổi · 20–30 phút · 132 lá bài. Đã chính thức mở bán trên toàn quốc.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: boxMockupUrl },
@@ -104,8 +99,8 @@ function SiteHeader() {
           </a>
         </nav>
         <Button asChild className="bg-accent font-semibold text-accent-foreground hover:bg-accent/90">
-          <a href="#pre-order" onClick={() => trackInitiateCheckout("header_cta")}>
-            Đặt trước
+          <a href="#dat-mua" onClick={() => trackInitiateCheckout("header_cta")}>
+            Đặt mua ngay
           </a>
         </Button>
       </div>
@@ -150,8 +145,8 @@ function Hero() {
           </dl>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="bg-accent text-base font-bold text-accent-foreground hover:bg-accent/90">
-              <a href="#pre-order" onClick={() => trackInitiateCheckout("hero_cta")}>
-                Đặt trước — ưu đãi 17% cho 100 đơn đầu
+              <a href="#dat-mua" onClick={() => trackInitiateCheckout("hero_cta")}>
+                Đặt mua ngay
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-primary/30 text-base font-semibold text-primary hover:bg-secondary">
@@ -159,7 +154,7 @@ function Hero() {
             </Button>
           </div>
           <p className="mt-4 text-xs text-muted-foreground">
-            Đang mở bán từ 19/10/2026. Chưa thu thanh toán ở bước đặt trước.
+            Đã mở bán chính thức. Kiểm tra hàng và thanh toán khi nhận hàng (COD).
           </p>
         </div>
         <div className="relative mx-auto w-full max-w-md">
@@ -318,7 +313,6 @@ function Features() {
 }
 
 function Preorder() {
-  const queryClient = useQueryClient();
   const submitLead = useServerFn(submitPreorderLead);
   const [form, setForm] = useState({
     fullName: "",
@@ -332,16 +326,7 @@ function Preorder() {
     phone: string;
     quantity: number;
     totalPrice: number;
-    isDiscounted: boolean;
   } | null>(null);
-
-  const { data: countData } = useQuery({
-    queryKey: ["preorder-count"],
-    queryFn: useServerFn(getPreorderCount),
-  });
-  const totalLeads = countData?.totalLeads ?? 0;
-  const earlyBirdLeft = Math.max(EARLY_BIRD_LIMIT - totalLeads, 0);
-  const earlyBirdActive = earlyBirdLeft > 0;
 
   const mutation = useMutation({
     mutationFn: (input: {
@@ -350,8 +335,8 @@ function Preorder() {
       phone: string;
       quantity: number;
     }) => submitLead({ data: input }),
-    onSuccess: (result, variables) => {
-      const unitPrice = earlyBirdActive ? DISCOUNTED_PRICE : BASE_PRICE;
+    onSuccess: (_result, variables) => {
+      const unitPrice = PRICE;
       const totalPrice = unitPrice * variables.quantity;
 
       // 1. Bắn sự kiện chuyển đổi sang GA4 và Meta Pixel
@@ -369,18 +354,12 @@ function Preorder() {
         phone: variables.phone,
         quantity: variables.quantity,
         totalPrice,
-        isDiscounted: earlyBirdActive,
       });
 
       toast.success(
-        earlyBirdActive
-          ? `Đã ghi nhận đơn của bạn với ưu đãi 17% Early Bird! Chúng tôi sẽ liên hệ qua điện thoại/email để chốt đơn.`
-          : `Đã ghi nhận đơn của bạn! Chúng tôi sẽ liên hệ qua điện thoại/email để chốt đơn.`,
+        `Đã ghi nhận đơn đặt hàng của bạn! Chúng tôi sẽ liên hệ qua điện thoại/email để xác nhận và giao hàng.`,
       );
       setForm({ fullName: "", email: "", phone: "", quantity: "1" });
-      queryClient.setQueryData(["preorder-count"], {
-        totalLeads: result.totalLeads,
-      });
     },
     onError: (error: Error) => {
       toast.error(error.message || "Không gửi được đơn, vui lòng thử lại.");
@@ -399,59 +378,49 @@ function Preorder() {
   }
 
   return (
-    <section id="pre-order" className="bg-primary text-primary-foreground">
+    <section id="dat-mua" className="relative scroll-mt-12 bg-primary text-primary-foreground">
+      <span id="pre-order" className="sr-only" aria-hidden />
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20">
         <div>
           <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-primary-foreground/70">
-            Đặt trước
+            Đặt mua sản phẩm
           </p>
           <h2 className="mt-3 font-heading text-3xl font-extrabold sm:text-4xl">
-            Giữ suất Life On Board đầu tiên
+            Sở hữu Life On Board ngay hôm nay
           </h2>
 
           <div className="mt-8 flex flex-wrap items-end gap-x-4 gap-y-2">
             <span className="font-heading text-5xl font-extrabold tracking-tight">
-              {(earlyBirdActive ? DISCOUNTED_PRICE : BASE_PRICE).toLocaleString("vi-VN")}
-              đ
+              {PRICE.toLocaleString("vi-VN")}đ
             </span>
-            {earlyBirdActive ? (
-              <span className="text-lg text-primary-foreground/60 line-through">
-                {BASE_PRICE.toLocaleString("vi-VN")}đ
-              </span>
-            ) : null}
             <span className="text-sm text-primary-foreground/70">/ bộ</span>
           </div>
 
           <ul className="mt-6 space-y-3 text-sm">
             <li className="flex items-start gap-2.5">
-              <BadgePercent className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" aria-hidden />
+              <Truck className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" aria-hidden />
               <span>
-                Giảm 17% cho {EARLY_BIRD_LIMIT} đơn đầu tiên —{" "}
-                <span className="font-semibold">
-                  còn {earlyBirdLeft} suất ưu đãi
-                </span>
-                .
+                Giao hàng toàn quốc — Đồng kiểm tra hàng trước khi thanh toán (COD).
               </span>
             </li>
             <li className="flex items-start gap-2.5">
               <CalendarCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" aria-hidden />
               <span>
-                Mở bán chính thức từ <span className="font-semibold">19/10/2026</span> —
-                đang nhận đặt trước.
+                Đã chính thức mở bán — Sẵn sàng đóng gói và chuyển phát tới bạn.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
               <ScrollText className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" aria-hidden />
               <span>
-                Chưa thu thanh toán ở bước này: sau khi gửi form, chúng tôi sẽ liên
-                hệ qua điện thoại/email để chốt đơn và xác nhận thời gian giao hàng.
+                Chưa thu phí trực tuyến ở bước này: sau khi gửi form, chúng tôi sẽ liên
+                hệ qua điện thoại hoặc Zalo để xác nhận địa chỉ và lịch giao hàng.
               </span>
             </li>
           </ul>
 
           <div className="mt-8 rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-5 text-sm leading-relaxed text-primary-foreground/80">
             <p className="font-heading font-bold text-primary-foreground">
-              Đơn đặt trước gồm
+              Bộ sản phẩm gồm
             </p>
             <p className="mt-2">
               Hộp game Life On Board · 132 lá bài (Nhân sự, Sản phẩm, Sự kiện,
@@ -465,7 +434,7 @@ function Preorder() {
           className="h-fit rounded-3xl bg-card p-6 text-card-foreground shadow-lg sm:p-8"
         >
           <h3 className="font-heading text-xl font-bold text-primary">
-            Thông tin đặt trước
+            Thông tin đặt hàng
           </h3>
           <div className="mt-5 grid gap-4">
             <div className="grid gap-1.5">
@@ -525,7 +494,7 @@ function Preorder() {
             disabled={mutation.isPending}
             className="mt-6 w-full bg-accent text-base font-bold text-accent-foreground hover:bg-accent/90"
           >
-            {mutation.isPending ? "Đang gửi…" : "Gửi đơn đặt trước"}
+            {mutation.isPending ? "Đang gửi…" : "Gửi đơn đặt hàng"}
           </Button>
           <p className="mt-3 text-center text-xs text-muted-foreground">
             Thông tin của bạn chỉ dùng để chốt đơn, không chia sẻ cho bên thứ ba.
@@ -545,7 +514,7 @@ function Preorder() {
               <CheckCircle2 className="h-8 w-8" />
             </div>
             <DialogTitle className="mt-3 font-heading text-2xl font-extrabold text-foreground">
-              Đặt trước thành công!
+              Đặt hàng thành công!
             </DialogTitle>
             <DialogDescription className="mt-1 text-sm text-muted-foreground">
               Cảm ơn bạn đã lựa chọn Life On Board. Đơn hàng của bạn đã được ghi nhận trên hệ thống.
@@ -557,11 +526,6 @@ function Preorder() {
               <div className="rounded-2xl border border-border bg-muted/40 p-4 text-sm space-y-2.5">
                 <div className="flex justify-between items-center text-xs uppercase tracking-wider font-bold text-muted-foreground border-b border-border/60 pb-2">
                   <span>Thông tin đơn hàng</span>
-                  {successOrder.isDiscounted ? (
-                    <span className="text-brand-yellow font-extrabold normal-case bg-primary px-2 py-0.5 rounded-full text-[11px]">
-                      Ưu đãi 17% Early Bird
-                    </span>
-                  ) : null}
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Khách hàng:</span>
