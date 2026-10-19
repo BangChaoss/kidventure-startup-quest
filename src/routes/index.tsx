@@ -230,8 +230,8 @@ const skills = [
 
 function Features() {
   return (
-    <section id="luat-choi" className="relative border-y border-border bg-card">
-      <span id="cach-choi" className="sr-only" aria-hidden />
+    <section id="luat-choi" className="relative scroll-mt-16 border-y border-border bg-card">
+      <span id="cach-choi" className="sr-only scroll-mt-16" aria-hidden />
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
         <div className="max-w-2xl">
           <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">

@@ -6,7 +6,7 @@ import { logoUrl } from "@/lib/assets";
 //  QR REDIRECT DESTINATION — đổi đường link đích tại đây
 //  (chỉ cần sửa dòng bên dưới, mọi thứ khác giữ nguyên)
 // ============================================================
-const REDIRECT_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+const REDIRECT_URL = "/#luat-choi";
 
 // Thời gian chờ trước khi chuyển hướng (mili giây)
 const REDIRECT_DELAY_MS = 1000;
