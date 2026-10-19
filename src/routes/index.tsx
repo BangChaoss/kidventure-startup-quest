@@ -318,12 +318,14 @@ function Preorder() {
     fullName: "",
     email: "",
     phone: "",
+    address: "",
     quantity: "1",
   });
   const [successOrder, setSuccessOrder] = useState<{
     fullName: string;
     email: string;
     phone: string;
+    address: string;
     quantity: number;
     totalPrice: number;
   } | null>(null);
@@ -333,6 +335,7 @@ function Preorder() {
       fullName: string;
       email: string;
       phone: string;
+      address: string;
       quantity: number;
     }) => submitLead({ data: input }),
     onSuccess: (_result, variables) => {
@@ -352,6 +355,7 @@ function Preorder() {
         fullName: variables.fullName,
         email: variables.email,
         phone: variables.phone,
+        address: variables.address,
         quantity: variables.quantity,
         totalPrice,
       });
@@ -359,7 +363,7 @@ function Preorder() {
       toast.success(
         `Đã ghi nhận đơn đặt hàng của bạn! Chúng tôi sẽ liên hệ qua điện thoại/email để xác nhận và giao hàng.`,
       );
-      setForm({ fullName: "", email: "", phone: "", quantity: "1" });
+      setForm({ fullName: "", email: "", phone: "", address: "", quantity: "1" });
     },
     onError: (error: Error) => {
       toast.error(error.message || "Không gửi được đơn, vui lòng thử lại.");
@@ -373,6 +377,7 @@ function Preorder() {
       fullName: form.fullName,
       email: form.email,
       phone: form.phone,
+      address: form.address,
       quantity: Number.isFinite(quantity) ? quantity : 1,
     });
   }
@@ -476,6 +481,19 @@ function Preorder() {
               />
             </div>
             <div className="grid gap-1.5">
+              <Label htmlFor="address">Địa chỉ nhận hàng</Label>
+              <Input
+                id="address"
+                required
+                minLength={5}
+                maxLength={255}
+                value={form.address}
+                onChange={(e) => setForm({ ...form, address: e.target.value })}
+                placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/TP"
+                autoComplete="street-address"
+              />
+            </div>
+            <div className="grid gap-1.5">
               <Label htmlFor="quantity">Số bộ (1–20)</Label>
               <Input
                 id="quantity"
@@ -534,6 +552,12 @@ function Preorder() {
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Số điện thoại:</span>
                   <span className="font-semibold text-foreground">{successOrder.phone}</span>
+                </div>
+                <div className="flex justify-between items-start gap-2">
+                  <span className="text-muted-foreground shrink-0">Địa chỉ:</span>
+                  <span className="font-medium text-foreground text-right break-words">
+                    {successOrder.address}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Email:</span>

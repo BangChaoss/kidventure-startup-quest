@@ -16,6 +16,11 @@ const leadSchema = z.object({
     .string()
     .trim()
     .regex(/^[0-9+\-\s().]{8,15}$/, "Số điện thoại không hợp lệ"),
+  address: z
+    .string()
+    .trim()
+    .min(5, "Vui lòng nhập địa chỉ nhận hàng chi tiết")
+    .max(255, "Địa chỉ quá dài"),
   quantity: z
     .number()
     .int()
@@ -73,6 +78,7 @@ async function appendToSheet(data: LeadInput): Promise<void> {
     email: data.email,
     phone: data.phone,
     quantity: data.quantity,
+    address: data.address,
   };
 
   const res = await fetch(scriptUrl, {
@@ -115,6 +121,7 @@ export const submitPreorderLead = createServerFn({ method: "POST" })
         full_name: data.fullName,
         email: data.email,
         phone: data.phone,
+        address: data.address,
         quantity: data.quantity,
       });
       if (error) {
