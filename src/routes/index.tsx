@@ -241,9 +241,12 @@ function Features() {
             Bốn bộ bài, một thị trường sống động
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Mỗi người chơi xây một doanh nghiệp riêng từ 4 bộ thẻ. Người có doanh
-            thu cao nhất sau trận cuối thắng — nhưng không ai tránh được những
-            cú xoay của thị trường.
+            Mỗi người chơi xây dựng doanh nghiệp của riêng mình thông qua bốn bộ bài: Nhân sự, Sản phẩm, Sự kiện và Nghiệp vụ.
+
+Bạn cần lựa chọn nhân sự phù hợp, phát triển sản phẩm, tận dụng cơ hội và ứng phó với những thay đổi bất ngờ. Không chỉ là việc sở hữu những lá bài có giá trị, điều quan trọng còn nằm ở cách bạn kết hợp và sử dụng chúng.
+
+Cuối ván, người chơi có doanh thu cao nhất giành chiến thắng. Trên hành trình ấy, mỗi người sẽ có một chiến lược riêng và không phải quyết định nào cũng mang lại kết quả như mong đợi.
+
           </p>
         </div>
 
