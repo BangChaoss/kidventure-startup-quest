@@ -242,9 +242,10 @@ function Features() {
           </h2>
           <p className="mt-4 text-muted-foreground">
             Mỗi người chơi xây dựng doanh nghiệp của riêng mình thông qua bốn bộ bài: Nhân sự, Sản phẩm, Sự kiện và Nghiệp vụ.
+            <br></br>
 
 Bạn cần lựa chọn nhân sự phù hợp, phát triển sản phẩm, tận dụng cơ hội và ứng phó với những thay đổi bất ngờ. Không chỉ là việc sở hữu những lá bài có giá trị, điều quan trọng còn nằm ở cách bạn kết hợp và sử dụng chúng.
-
+<br></br>
 Cuối ván, người chơi có doanh thu cao nhất giành chiến thắng. Trên hành trình ấy, mỗi người sẽ có một chiến lược riêng và không phải quyết định nào cũng mang lại kết quả như mong đợi.
 
           </p>
