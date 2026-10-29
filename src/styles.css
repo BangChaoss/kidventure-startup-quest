@@ -125,3 +125,35 @@
     letter-spacing: -0.01em;
   }
 }
+
+/* Thẻ bài 3D — xoay liên tục mặt trước / mặt sau */
+.card-3d-scene {
+  perspective: 1400px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-3d-spin {
+  animation: card-3d-spin 7s linear infinite;
+}
+
+@keyframes card-3d-spin {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.card-3d-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-3d-face-back {
+  transform: rotateY(180deg);
+}
