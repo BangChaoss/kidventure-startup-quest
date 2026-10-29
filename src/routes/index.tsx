@@ -247,7 +247,18 @@ const skills = [
   },
 ];
 
+type FaceMode = "auto" | "front" | "back";
+
 function Features() {
+  const [activeGroup, setActiveGroup] = useState(0);
+  const [faceMode, setFaceMode] = useState<FaceMode>("auto");
+  const group = cardGroups[activeGroup];
+
+  function selectGroup(index: number) {
+    setActiveGroup(index);
+    setFaceMode("auto");
+  }
+
   return (
     <section id="luat-choi" className="relative scroll-mt-16 border-y border-border bg-card">
       <span id="cach-choi" className="sr-only scroll-mt-16" aria-hidden />
@@ -272,30 +283,120 @@ Cuối ván, người chơi có doanh thu cao nhất giành chiến thắng. Tr�
           </p>
         
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cardGroups.map((group) => (
-            <article
-              key={group.name}
-              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm"
+        <p className="mt-8 text-sm font-semibold text-foreground">
+          Bấm vào một bộ thẻ để xem thẻ mẫu xoay 3D mặt trước và mặt sau bên dưới.
+        </p>
+        <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {cardGroups.map((g, index) => (
+            <button
+              key={g.name}
+              type="button"
+              onClick={() => selectGroup(index)}
+              aria-pressed={index === activeGroup}
+              className={`flex flex-col overflow-hidden rounded-2xl border bg-background text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${index === activeGroup ? "border-ring ring-2 ring-ring" : "border-border"}`}
             >
               <img
-                src={group.image}
-                alt={`Thẻ bài ${group.name} trong Life On Board`}
+                src={g.image}
+                alt={`Thẻ bài ${g.name} trong Life On Board`}
                 className="aspect-[3/2] w-full object-cover"
               />
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="font-heading text-lg font-bold text-primary">
-                  {group.name}
+                  {g.name}
                 </h3>
-                <span className={`mt-0.5 text-xs font-semibold ${group.accent}`}>
-                  {group.count}
+                <span className={`mt-0.5 text-xs font-semibold ${g.accent}`}>
+                  {g.count}
                 </span>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {group.description}
+                  {g.description}
                 </p>
               </div>
-            </article>
+            </button>
           ))}
+        </div>
+
+        <div className="mt-8 rounded-2xl border border-border bg-background p-6 shadow-sm sm:p-8">
+          <div className="flex flex-col items-center gap-8 md:flex-row md:gap-12">
+            <div className="card-3d-scene shrink-0">
+              <div
+                className={`card-3d relative aspect-[7/10] w-52 cursor-pointer select-none sm:w-60 ${faceMode === "auto" ? "card-3d-spin" : ""}`}
+                style={
+                  faceMode === "front"
+                    ? { transform: "rotateY(0deg)" }
+                    : faceMode === "back"
+                      ? { transform: "rotateY(180deg)" }
+                      : undefined
+                }
+                onClick={() => setFaceMode(faceMode === "auto" ? "front" : "auto")}
+                title="Bấm để dừng hoặc xoay tiếp"
+              >
+                <div className="card-3d-face absolute inset-0">
+                  <img
+                    src={group.front}
+                    alt={`Mặt trước thẻ mẫu bộ ${group.name}`}
+                    className="h-full w-full rounded-xl object-cover shadow-lg"
+                    draggable={false}
+                  />
+                </div>
+                <div className="card-3d-face card-3d-face-back absolute inset-0">
+                  <img
+                    src={group.back}
+                    alt={`Mặt sau thẻ bộ ${group.name}`}
+                    className="h-full w-full rounded-xl object-cover shadow-lg"
+                    draggable={false}
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="text-center md:text-left">
+              <h3 className="font-heading text-2xl font-extrabold text-primary">
+                Thẻ mẫu — {group.name}
+              </h3>
+              <span className={`mt-1 inline-block text-sm font-semibold ${group.accent}`}>
+                {group.count}
+              </span>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {group.description}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <span className="font-semibold text-foreground">Chơi bộ này, con luyện:</span>{" "}
+                {group.practice}
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-2 md:justify-start">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={faceMode === "front" ? "default" : "outline"}
+                  className={faceMode === "front" ? "bg-accent font-semibold text-accent-foreground hover:bg-accent/90" : ""}
+                  onClick={() => setFaceMode("front")}
+                >
+                  Mặt trước
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={faceMode === "back" ? "default" : "outline"}
+                  className={faceMode === "back" ? "bg-accent font-semibold text-accent-foreground hover:bg-accent/90" : ""}
+                  onClick={() => setFaceMode("back")}
+                >
+                  Mặt sau
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={faceMode === "auto" ? "default" : "outline"}
+                  className={faceMode === "auto" ? "bg-accent font-semibold text-accent-foreground hover:bg-accent/90" : ""}
+                  onClick={() => setFaceMode("auto")}
+                >
+                  <RefreshCw className="mr-1 h-4 w-4" aria-hidden />
+                  Xoay tự động
+                </Button>
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Thẻ xoay tự động — bấm vào thẻ để dừng, bấm lần nữa để xoay tiếp.
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="mt-14">
@@ -328,7 +429,7 @@ Cuối ván, người chơi có doanh thu cao nhất giành chiến thắng. Tr�
               các nghiên cứu gần đây (Thái Lan 2023, Indonesia 2023, tổng quan hệ
               thống 2020) cho thấy board game hỗ trợ tích cực kỹ năng kinh tế và
               khởi nghiệp. Phần lớn nghiên cứu thực hiện trên sinh viên nên với học
-              sinh cấp 2, hãy xem Life On Board là công cụ bổ trợ bên cạnh trải
+              sinh, hãy xem Life On Board là công cụ bổ trợ bên cạnh trải
               nghiệm thực tế, không thay thế.
             </p>
           </div>
