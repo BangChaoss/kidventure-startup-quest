@@ -6,6 +6,7 @@
 > 1. Nâng cấp thẻ bài 3D tương tác bằng chuột trong phần Luật chơi (`#luat-choi`).
 > 2. Khắc phục triệt để các lỗi/cảnh báo trong app (Prettier CRLF, TanStack inputValidator).
 > 3. Loại bỏ hoàn toàn Lovable (100% Decoupling) và cấu hình Nitro build tối ưu tự động cho Vercel.
+> 4. Đồng bộ remote git, giải quyết merge conflict `.env`, đóng gói commit sạch sẽ.
 
 ---
 
@@ -43,9 +44,8 @@
 
 ---
 
-## 3. Kết Quả Kiểm Thử Toàn Diện Sau Khi Tách Lovable
+## 3. Trạng Thái Git Repository
 
-1. **`npx tsc --noEmit`**: **0 errors (Pass)**.
-2. **`npm run lint`**: **0 errors (Pass)** (sạch 6,242 lỗi CRLF nhờ cấu hình `.prettierrc`).
-3. **`npm run build` (Local standard)**: **Build thành công** Client + Nitro Server.
-4. **`npm run build` (Mô phỏng Vercel với `VERCEL=1`)**: **Build thành công 100%**, xuất bản trực tiếp cấu trúc thư mục native `.vercel/output` tương thích hoàn hảo với Vercel Deployment.
+* **Commit chính:** `0654a76` (`feat: upgrade interactive 3d card in rules, decouple from lovable and optimize for vercel`).
+* **Merge remote:** `49fb2db` (`merge: integrate remote .env changes`).
+* **Trạng thái:** Working tree hoàn toàn sạch sẽ (`nothing to commit, working tree clean`), sẵn sàng cho lệnh `git push origin main`.
