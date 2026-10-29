@@ -180,34 +180,46 @@ function Hero() {
 const cardGroups = [
   {
     image: cardsNhansuUrl,
+    front: cardNhansuFrontUrl,
+    back: cardBackXaydungUrl,
     name: "Nhân sự",
     count: "54 lá · 5 loại nhân viên",
     description:
-      "Tuyển Sale, Coder, thực tập sinh… Mỗi người có thế mạnh riêng — chọn đội ngũ phù hợp để tối ưu doanh thu.",
+      "Thẻ nhân viên: Sale, Coder, thực tập sinh… Chọn đúng người cho đúng việc, doanh thu tăng nhanh hơn.",
+    practice: "Chọn người phù hợp với việc cần làm.",
     accent: "text-brand-green",
   },
   {
     image: cardsSanphamUrl,
+    front: cardSanphamFrontUrl,
+    back: cardBackXaydungUrl,
     name: "Sản phẩm",
     count: "38 lá · 13 dòng sản phẩm",
     description:
-      "Từ quán café đến công cụ AI: sản phẩm càng giá trị thì càng cần vốn và chiến lược để bán được.",
+      "Thẻ sản phẩm: từ quán cà phê đến ứng dụng AI. Sản phẩm càng giá trị thì càng cần vốn và kế hoạch để bán được.",
+    practice: "Hiểu sản phẩm giá trị cao cần chuẩn bị gì.",
     accent: "text-brand-yellow",
   },
   {
     image: cardsSkienThuongUrl,
+    front: cardSkienFrontUrl,
+    back: cardBackBiendongUrl,
     name: "Sự kiện",
     count: "20 lá · 10 thường + 10 đặc biệt",
     description:
-      "Thị trường không đứng yên: khủng hoảng truyền thông, Black Friday, cơn sốt công nghệ đến bất ngờ.",
+      "Thẻ bất ngờ: Black Friday, khủng hoảng, cơn sốt công nghệ… Kế hoạch cũ có thể phải thay đổi ngay lập tức.",
+    practice: "Bình tĩnh điều chỉnh kế hoạch khi có thay đổi.",
     accent: "text-brand-red",
   },
   {
     image: cardsNghiepvuUrl,
+    front: cardNghiepvuFrontUrl,
+    back: cardBackBiendongUrl,
     name: "Nghiệp vụ",
     count: "20 lá · 6 loại thẻ",
     description:
-      "Tuyển dụng, chế tác, hợp tác… và cả Copycats — quyết định của bạn thay đổi ván chơi của cả bàn.",
+      "Thẻ hành động: tuyển người, chế tác, hợp tác… hoặc sao chép ý tưởng của đối thủ (Copycats).",
+    practice: "Suy nghĩ nước đi trước và đoán phản ứng của người chơi khác.",
     accent: "text-brand-green",
   },
 ];
@@ -215,23 +227,23 @@ const cardGroups = [
 const skills = [
   {
     icon: Lightbulb,
-    title: "Tư duy ra quyết định",
-    text: "Mỗi lượt là một lựa chọn có đánh đổi: tuyển người hay giữ tiền, mở rộng hay chờ thời.",
+    title: "Ra quyết định",
+    text: "Mỗi lượt chơi phải chọn: tuyển người hay giữ tiền, mở rộng hay chờ — và chấp nhận kết quả lựa chọn của mình.",
   },
   {
     icon: TrendingUp,
-    title: "Hiểu cung – cầu & doanh thu",
-    text: "Con thấy trực tiếp giá trị sản phẩm và doanh thu gắn với nhau qua các lượt chơi.",
+    title: "Hiểu tiền và giá trị",
+    text: "Sản phẩm tốt, người bán giỏi thì doanh thu cao — con nhìn thấy điều đó ngay trên bàn chơi.",
   },
   {
     icon: Zap,
-    title: "Thích ứng với biến động",
-    text: "Thẻ Sự kiện khiến kế hoạch phải điều chỉnh — luyện phản xạ trước thay đổi.",
+    title: "Thích ứng khi có thay đổi",
+    text: "Thẻ Sự kiện đến bất ngờ: kế hoạch phải điều chỉnh, nhưng không bỏ cuộc.",
   },
   {
     icon: Handshake,
-    title: "Tranh luận & hợp tác",
-    text: "Thẻ Hợp tác và Copycats mở ra đàm phán: cùng thắng, hoặc không.",
+    title: "Nói chuyện và hợp tác",
+    text: "Thẻ Hợp tác và Copycats khiến con phải thương lượng, thuyết phục bạn cùng chơi.",
   },
 ];
 
