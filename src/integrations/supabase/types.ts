@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       preorder_leads: {
         Row: {
+          address: string | null
           created_at: string
           email: string
           full_name: string
@@ -24,6 +25,7 @@ export type Database = {
           quantity: number
         }
         Insert: {
+          address?: string | null
           created_at?: string
           email: string
           full_name: string
@@ -32,6 +34,7 @@ export type Database = {
           quantity?: number
         }
         Update: {
+          address?: string | null
           created_at?: string
           email?: string
           full_name?: string
