@@ -252,7 +252,7 @@ type FaceMode = "auto" | "front" | "back";
 function Features() {
   const [activeGroup, setActiveGroup] = useState(0);
   const [faceMode, setFaceMode] = useState<FaceMode>("auto");
-  const group = cardGroups[activeGroup];
+  const group = cardGroups[activeGroup] ?? cardGroups[0]!;
 
   function selectGroup(index: number) {
     setActiveGroup(index);
