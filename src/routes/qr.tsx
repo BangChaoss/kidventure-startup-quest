@@ -13,10 +13,7 @@ const REDIRECT_DELAY_MS = 1000;
 
 export const Route = createFileRoute("/qr")({
   head: () => ({
-    meta: [
-      { title: "Life On Board — Đang chuyển hướng…" },
-      { name: "robots", content: "noindex" },
-    ],
+    meta: [{ title: "Life On Board — Đang chuyển hướng…" }, { name: "robots", content: "noindex" }],
   }),
   component: QrRedirect,
 });
@@ -31,11 +28,7 @@ function QrRedirect() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-6 text-center">
-      <img
-        src={logoUrl}
-        alt="Life On Board"
-        className="h-28 w-auto rounded-2xl shadow-lg"
-      />
+      <img src={logoUrl} alt="Life On Board" className="h-28 w-auto rounded-2xl shadow-lg" />
       <p className="max-w-xs font-body text-sm font-medium text-muted-foreground">
         Đang chuyển hướng đến Luật chơi Life on Board…
       </p>

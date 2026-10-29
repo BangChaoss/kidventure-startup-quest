@@ -92,10 +92,7 @@ export function AnalyticsScripts(): ReactNode {
     <>
       {gaId ? (
         <>
-          <script
-            async
-            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-          />
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
           <script
             dangerouslySetInnerHTML={{
               __html: `

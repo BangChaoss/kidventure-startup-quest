@@ -4,8 +4,7 @@
 // ============================================================
 
 // Mockup hộp game (mặt trước + mặt sau) — ảnh hero
-export const boxMockupUrl =
-  "https://i.postimg.cc/N0hpSJbN/Screenshot-2026-09-24-105323.png";
+export const boxMockupUrl = "https://i.postimg.cc/N0hpSJbN/Screenshot-2026-09-24-105323.png";
 
 // Logo Life On Board
 export const logoUrl = "https://i.postimg.cc/ydHpgQZD/MVP-(7).png";

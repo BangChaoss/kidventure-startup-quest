@@ -16,8 +16,8 @@ import {
   CheckCircle2,
   PhoneCall,
   Truck,
-  RefreshCw,
 } from "lucide-react";
+import { InteractiveCard3D } from "@/components/rules/interactive-card-3d";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -105,7 +105,10 @@ function SiteHeader() {
             Luật chơi
           </a>
         </nav>
-        <Button asChild className="bg-accent font-semibold text-accent-foreground hover:bg-accent/90">
+        <Button
+          asChild
+          className="bg-accent font-semibold text-accent-foreground hover:bg-accent/90"
+        >
           <a href="#dat-mua" onClick={() => trackInitiateCheckout("header_cta")}>
             Đặt mua ngay
           </a>
@@ -127,9 +130,8 @@ function Hero() {
             Ván bài đầu tiên về khởi nghiệp của con
           </h1>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Life On Board đưa học sinh vào vai nhà sáng lập: tuyển nhân sự,
-            phát triển sản phẩm và vượt qua biến động thị trường — trong một ván
-            chơi 20–30 phút cùng gia đình hoặc bạn bè.
+            Life On Board đưa học sinh vào vai nhà sáng lập: tuyển nhân sự, phát triển sản phẩm và
+            vượt qua biến động thị trường — trong một ván chơi 20–30 phút cùng gia đình hoặc bạn bè.
           </p>
           <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
@@ -144,19 +146,26 @@ function Hero() {
               >
                 <Icon className="h-4 w-4 text-accent-foreground/70" aria-hidden />
                 <dt className="sr-only">{label}</dt>
-                <dd className="text-xs font-semibold text-foreground sm:text-sm">
-                  {label}
-                </dd>
+                <dd className="text-xs font-semibold text-foreground sm:text-sm">{label}</dd>
               </div>
             ))}
           </dl>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg" className="bg-accent text-base font-bold text-accent-foreground hover:bg-accent/90">
+            <Button
+              asChild
+              size="lg"
+              className="bg-accent text-base font-bold text-accent-foreground hover:bg-accent/90"
+            >
               <a href="#dat-mua" onClick={() => trackInitiateCheckout("hero_cta")}>
                 Đặt mua ngay
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-primary/30 text-base font-semibold text-primary hover:bg-secondary">
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-primary/30 text-base font-semibold text-primary hover:bg-secondary"
+            >
               <a href="#luat-choi">Xem luật chơi</a>
             </Button>
           </div>
@@ -247,16 +256,12 @@ const skills = [
   },
 ];
 
-type FaceMode = "auto" | "front" | "back";
-
 function Features() {
   const [activeGroup, setActiveGroup] = useState(0);
-  const [faceMode, setFaceMode] = useState<FaceMode>("auto");
   const group = cardGroups[activeGroup] ?? cardGroups[0]!;
 
   function selectGroup(index: number) {
     setActiveGroup(index);
-    setFaceMode("auto");
   }
 
   return (
@@ -270,21 +275,24 @@ function Features() {
           <h2 className="mt-3 font-heading text-3xl font-extrabold text-primary sm:text-4xl">
             Bốn bộ bài, một thị trường sống động
           </h2>
-          </div>
-          <p className="mt-4 text-muted-foreground">
-            Mỗi người chơi xây dựng doanh nghiệp của riêng mình thông qua bốn bộ bài: Nhân sự, Sản phẩm, Sự kiện và Nghiệp vụ.
-            <br></br>
-            <br></br>
-
-Bạn cần lựa chọn nhân sự phù hợp, phát triển sản phẩm, tận dụng cơ hội và ứng phó với những thay đổi bất ngờ. Không chỉ là việc sở hữu những lá bài có giá trị, điều quan trọng còn nằm ở cách bạn kết hợp và sử dụng chúng.
-<br></br><br></br>
-Cuối ván, người chơi có doanh thu cao nhất giành chiến thắng. Trên hành trình ấy, mỗi người sẽ có một chiến lược riêng và không phải quyết định nào cũng mang lại kết quả như mong đợi.
-
-          </p>
-        
+        </div>
+        <p className="mt-4 text-muted-foreground">
+          Mỗi người chơi xây dựng doanh nghiệp của riêng mình thông qua bốn bộ bài: Nhân sự, Sản
+          phẩm, Sự kiện và Nghiệp vụ.
+          <br></br>
+          <br></br>
+          Bạn cần lựa chọn nhân sự phù hợp, phát triển sản phẩm, tận dụng cơ hội và ứng phó với
+          những thay đổi bất ngờ. Không chỉ là việc sở hữu những lá bài có giá trị, điều quan trọng
+          còn nằm ở cách bạn kết hợp và sử dụng chúng.
+          <br></br>
+          <br></br>
+          Cuối ván, người chơi có doanh thu cao nhất giành chiến thắng. Trên hành trình ấy, mỗi
+          người sẽ có một chiến lược riêng và không phải quyết định nào cũng mang lại kết quả như
+          mong đợi.
+        </p>
 
         <p className="mt-8 text-sm font-semibold text-foreground">
-          Bấm vào một bộ thẻ để xem thẻ mẫu xoay 3D mặt trước và mặt sau bên dưới.
+          Bấm vào một bộ thẻ bên dưới để xem thẻ mẫu 3D tương tác.
         </p>
         <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {cardGroups.map((g, index) => (
@@ -301,12 +309,8 @@ Cuối ván, người chơi có doanh thu cao nhất giành chiến thắng. Tr�
                 className="aspect-[3/2] w-full object-cover"
               />
               <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-heading text-lg font-bold text-primary">
-                  {g.name}
-                </h3>
-                <span className={`mt-0.5 text-xs font-semibold ${g.accent}`}>
-                  {g.count}
-                </span>
+                <h3 className="font-heading text-lg font-bold text-primary">{g.name}</h3>
+                <span className={`mt-0.5 text-xs font-semibold ${g.accent}`}>{g.count}</span>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {g.description}
                 </p>
@@ -317,37 +321,13 @@ Cuối ván, người chơi có doanh thu cao nhất giành chiến thắng. Tr�
 
         <div className="mt-8 rounded-2xl border border-border bg-background p-6 shadow-sm sm:p-8">
           <div className="flex flex-col items-center gap-8 md:flex-row md:gap-12">
-            <div className="card-3d-scene shrink-0">
-              <div
-                className={`card-3d relative aspect-[7/10] w-52 cursor-pointer select-none sm:w-60 ${faceMode === "auto" ? "card-3d-spin" : ""}`}
-                style={
-                  faceMode === "front"
-                    ? { transform: "rotateY(0deg)" }
-                    : faceMode === "back"
-                      ? { transform: "rotateY(180deg)" }
-                      : undefined
-                }
-                onClick={() => setFaceMode(faceMode === "auto" ? "front" : "auto")}
-                title="Bấm để dừng hoặc xoay tiếp"
-              >
-                <div className="card-3d-face absolute inset-0">
-                  <img
-                    src={group.front}
-                    alt={`Mặt trước thẻ mẫu bộ ${group.name}`}
-                    className="h-full w-full rounded-xl object-cover shadow-lg"
-                    draggable={false}
-                  />
-                </div>
-                <div className="card-3d-face card-3d-face-back absolute inset-0">
-                  <img
-                    src={group.back}
-                    alt={`Mặt sau thẻ bộ ${group.name}`}
-                    className="h-full w-full rounded-xl object-cover shadow-lg"
-                    draggable={false}
-                  />
-                </div>
-              </div>
-            </div>
+            <InteractiveCard3D
+              frontImage={group.front}
+              backImage={group.back}
+              cardName={group.name}
+              accentColor={group.accent}
+              categoryKey={group.name}
+            />
             <div className="text-center md:text-left">
               <h3 className="font-heading text-2xl font-extrabold text-primary">
                 Thẻ mẫu — {group.name}
@@ -362,38 +342,9 @@ Cuối ván, người chơi có doanh thu cao nhất giành chiến thắng. Tr�
                 <span className="font-semibold text-foreground">Chơi bộ này, con luyện:</span>{" "}
                 {group.practice}
               </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2 md:justify-start">
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={faceMode === "front" ? "default" : "outline"}
-                  className={faceMode === "front" ? "bg-accent font-semibold text-accent-foreground hover:bg-accent/90" : ""}
-                  onClick={() => setFaceMode("front")}
-                >
-                  Mặt trước
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={faceMode === "back" ? "default" : "outline"}
-                  className={faceMode === "back" ? "bg-accent font-semibold text-accent-foreground hover:bg-accent/90" : ""}
-                  onClick={() => setFaceMode("back")}
-                >
-                  Mặt sau
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={faceMode === "auto" ? "default" : "outline"}
-                  className={faceMode === "auto" ? "bg-accent font-semibold text-accent-foreground hover:bg-accent/90" : ""}
-                  onClick={() => setFaceMode("auto")}
-                >
-                  <RefreshCw className="mr-1 h-4 w-4" aria-hidden />
-                  Xoay tự động
-                </Button>
-              </div>
-              <p className="mt-3 text-xs text-muted-foreground">
-                Thẻ xoay tự động — bấm vào thẻ để dừng, bấm lần nữa để xoay tiếp.
+              <p className="mt-4 text-xs text-muted-foreground">
+                Thẻ bài mô phỏng 3D tương tác: kéo chuột xoay 360°, rê chuột nghiêng góc phản quang,
+                hoặc nhấp để lật nhanh hai mặt.
               </p>
             </div>
           </div>
@@ -405,17 +356,10 @@ Cuối ván, người chơi có doanh thu cao nhất giành chiến thắng. Tr�
           </h3>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {skills.map(({ icon: Icon, title, text }) => (
-              <div
-                key={title}
-                className="rounded-2xl border border-border bg-background p-5"
-              >
+              <div key={title} className="rounded-2xl border border-border bg-background p-5">
                 <Icon className="h-6 w-6 text-accent-foreground" aria-hidden />
-                <h4 className="mt-3 font-heading text-base font-bold text-primary">
-                  {title}
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {text}
-                </p>
+                <h4 className="mt-3 font-heading text-base font-bold text-primary">{title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
               </div>
             ))}
           </div>
@@ -425,11 +369,10 @@ Cuối ván, người chơi có doanh thu cao nhất giành chiến thắng. Tr�
           <div className="flex items-start gap-3">
             <ScrollText className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
             <p className="text-sm leading-relaxed text-muted-foreground">
-              <span className="font-semibold text-foreground">Về lợi ích giáo dục:</span>{" "}
-              các nghiên cứu gần đây (Thái Lan 2023, Indonesia 2023, tổng quan hệ
-              thống 2020) cho thấy board game hỗ trợ tích cực kỹ năng kinh tế và
-              khởi nghiệp. Phần lớn nghiên cứu thực hiện trên sinh viên nên với học
-              sinh, hãy xem Life On Board là công cụ bổ trợ bên cạnh trải
+              <span className="font-semibold text-foreground">Về lợi ích giáo dục:</span> các nghiên
+              cứu gần đây (Thái Lan 2023, Indonesia 2023, tổng quan hệ thống 2020) cho thấy board
+              game hỗ trợ tích cực kỹ năng kinh tế và khởi nghiệp. Phần lớn nghiên cứu thực hiện
+              trên sinh viên nên với học sinh, hãy xem Life On Board là công cụ bổ trợ bên cạnh trải
               nghiệm thực tế, không thay thế.
             </p>
           </div>
@@ -531,32 +474,26 @@ function Preorder() {
           <ul className="mt-6 space-y-3 text-sm">
             <li className="flex items-start gap-2.5">
               <Truck className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" aria-hidden />
-              <span>
-                Giao hàng toàn quốc — Đồng kiểm tra hàng trước khi thanh toán (COD).
-              </span>
+              <span>Giao hàng toàn quốc — Đồng kiểm tra hàng trước khi thanh toán (COD).</span>
             </li>
             <li className="flex items-start gap-2.5">
               <CalendarCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" aria-hidden />
-              <span>
-                Đã chính thức mở bán — Sẵn sàng đóng gói và chuyển phát tới bạn.
-              </span>
+              <span>Đã chính thức mở bán — Sẵn sàng đóng gói và chuyển phát tới bạn.</span>
             </li>
             <li className="flex items-start gap-2.5">
               <ScrollText className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" aria-hidden />
               <span>
-                Chưa thu phí trực tuyến ở bước này: sau khi gửi form, chúng tôi sẽ liên
-                hệ qua điện thoại hoặc Zalo để xác nhận địa chỉ và lịch giao hàng.
+                Chưa thu phí trực tuyến ở bước này: sau khi gửi form, chúng tôi sẽ liên hệ qua điện
+                thoại hoặc Zalo để xác nhận địa chỉ và lịch giao hàng.
               </span>
             </li>
           </ul>
 
           <div className="mt-8 rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-5 text-sm leading-relaxed text-primary-foreground/80">
-            <p className="font-heading font-bold text-primary-foreground">
-              Bộ sản phẩm gồm
-            </p>
+            <p className="font-heading font-bold text-primary-foreground">Bộ sản phẩm gồm</p>
             <p className="mt-2">
-              Hộp game Life On Board · 132 lá bài (Nhân sự, Sản phẩm, Sự kiện,
-              Nghiệp vụ) · bản luật chơi tiếng Việt.
+              Hộp game Life On Board · 132 lá bài (Nhân sự, Sản phẩm, Sự kiện, Nghiệp vụ) · bản luật
+              chơi tiếng Việt.
             </p>
           </div>
         </div>
@@ -565,9 +502,7 @@ function Preorder() {
           onSubmit={handleSubmit}
           className="h-fit rounded-3xl bg-card p-6 text-card-foreground shadow-lg sm:p-8"
         >
-          <h3 className="font-heading text-xl font-bold text-primary">
-            Thông tin đặt hàng
-          </h3>
+          <h3 className="font-heading text-xl font-bold text-primary">Thông tin đặt hàng</h3>
           <div className="mt-5 grid gap-4">
             <div className="grid gap-1.5">
               <Label htmlFor="fullName">Họ tên phụ huynh</Label>
@@ -705,7 +640,9 @@ function Preorder() {
               <div className="rounded-xl border border-primary/20 bg-primary/5 p-3.5 text-xs text-foreground/90 flex items-start gap-2.5">
                 <PhoneCall className="h-4 w-4 shrink-0 text-primary mt-0.5" />
                 <p className="leading-relaxed">
-                  Đội ngũ Life On Board sẽ liên hệ qua điện thoại hoặc Zalo trong vòng <strong>24 giờ</strong> để xác nhận và thông báo lịch giao hàng. Chưa thu phí ở bước này.
+                  Đội ngũ Life On Board sẽ liên hệ qua điện thoại hoặc Zalo trong vòng{" "}
+                  <strong>24 giờ</strong> để xác nhận và thông báo lịch giao hàng. Chưa thu phí ở
+                  bước này.
                 </p>
               </div>
 
@@ -731,12 +668,10 @@ function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-10 text-center sm:px-6">
         <img src={logoUrl} alt="Life On Board" className="h-14 w-auto" />
         <p className="max-w-md text-sm text-muted-foreground">
-          Life On Board — board game giáo dục khởi nghiệp cho học sinh.
-          Chơi cùng gia đình, học cùng bạn bè.
+          Life On Board — board game giáo dục khởi nghiệp cho học sinh. Chơi cùng gia đình, học cùng
+          bạn bè.
         </p>
-        <p className="text-xs text-muted-foreground">
-          © 2026 Life On Board.
-        </p>
+        <p className="text-xs text-muted-foreground">© 2026 Life On Board.</p>
       </div>
     </footer>
   );

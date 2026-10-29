@@ -2,16 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 const leadSchema = z.object({
-  fullName: z
-    .string()
-    .trim()
-    .min(2, "Vui lòng nhập họ tên")
-    .max(120, "Họ tên quá dài"),
-  email: z
-    .string()
-    .trim()
-    .email("Email không hợp lệ")
-    .max(255, "Email quá dài"),
+  fullName: z.string().trim().min(2, "Vui lòng nhập họ tên").max(120, "Họ tên quá dài"),
+  email: z.string().trim().email("Email không hợp lệ").max(255, "Email quá dài"),
   phone: z
     .string()
     .trim()
@@ -35,9 +27,7 @@ export type LeadInput = z.infer<typeof leadSchema>;
 // ---------------------------------------------------------------------------
 async function countLeads(): Promise<number> {
   try {
-    const { supabaseAdmin } = await import(
-      "@/integrations/supabase/client.server"
-    );
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { count, error } = await supabaseAdmin
       .from("preorder_leads")
       .select("*", { count: "exact", head: true });
@@ -49,12 +39,10 @@ async function countLeads(): Promise<number> {
   }
 }
 
-export const getPreorderCount = createServerFn({ method: "GET" }).handler(
-  async () => {
-    const totalLeads = await countLeads();
-    return { totalLeads };
-  },
-);
+export const getPreorderCount = createServerFn({ method: "GET" }).handler(async () => {
+  const totalLeads = await countLeads();
+  return { totalLeads };
+});
 
 // ---------------------------------------------------------------------------
 // Ghi dữ liệu vào Google Sheet qua Google Apps Script Web App
@@ -65,9 +53,7 @@ async function appendToSheet(data: LeadInput): Promise<void> {
   const scriptUrl = process.env["GOOGLE_SCRIPT_URL"];
   if (!scriptUrl) {
     console.error("sheets sync skipped: missing GOOGLE_SCRIPT_URL env var");
-    throw new Error(
-      "Hệ thống chưa cấu hình kết nối Google Sheet (GOOGLE_SCRIPT_URL).",
-    );
+    throw new Error("Hệ thống chưa cấu hình kết nối Google Sheet (GOOGLE_SCRIPT_URL).");
   }
 
   const payload = {
@@ -107,16 +93,14 @@ async function appendToSheet(data: LeadInput): Promise<void> {
 // Server function chính: tiếp nhận form, ghi Sheet + Supabase (fail-safe)
 // ---------------------------------------------------------------------------
 export const submitPreorderLead = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => leadSchema.parse(data))
+  .validator((data: unknown) => leadSchema.parse(data))
   .handler(async ({ data }) => {
     // 1. Ghi vào Google Sheet (bắt buộc thành công, đây là nguồn dữ liệu chính)
     await appendToSheet(data);
 
     // 2. Lưu bản sao vào Supabase (fail-safe: không làm crash đơn hàng nếu lỗi)
     try {
-      const { supabaseAdmin } = await import(
-        "@/integrations/supabase/client.server"
-      );
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const { error } = await supabaseAdmin.from("preorder_leads").insert({
         full_name: data.fullName,
         email: data.email,
