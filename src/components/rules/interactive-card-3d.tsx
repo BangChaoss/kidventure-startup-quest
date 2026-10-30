@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { RefreshCw, RotateCcw, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Sparkles } from "lucide-react";
 
 export interface InteractiveCard3DProps {
   frontImage: string;
@@ -10,24 +9,26 @@ export interface InteractiveCard3DProps {
   categoryKey: string;
 }
 
-type FaceMode = "auto" | "front" | "back" | "manual";
-
 export function InteractiveCard3D({
   frontImage,
   backImage,
   cardName,
   categoryKey,
 }: InteractiveCard3DProps) {
-  const [faceMode, setFaceMode] = useState<FaceMode>("auto");
   const [isDragging, setIsDragging] = useState(false);
   const [isDrawAnimating, setIsDrawAnimating] = useState(false);
-  const [showWiggleHint, setShowWiggleHint] = useState(true);
 
   // Lưu trữ góc xoay thực tế
   const rotationRef = useRef({ x: 0, y: 0 });
   const cardRef = useRef<HTMLDivElement | null>(null);
   const sheenRef = useRef<HTMLDivElement | null>(null);
   const animFrameRef = useRef<number | null>(null);
+
+  // Quản lý trạng thái tự động xoay và thời gian nhàn rỗi (idle)
+  const isInteractingRef = useRef(false);
+  const isAutoSpinningRef = useRef(true);
+  const resumeTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const transitionTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Theo dõi thao tác pointer
   const pointerStartRef = useRef<{
@@ -38,48 +39,109 @@ export function InteractiveCard3D({
     time: number;
   } | null>(null);
 
-  // Cập nhật transform trực tiếp lên DOM để đạt 60-120 FPS không gây re-render
+  // Áp dụng transform trực tiếp lên DOM
   const applyTransform = useCallback((rotX: number, rotY: number) => {
     if (!cardRef.current) return;
     cardRef.current.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
   }, []);
 
+  // Vòng lặp xoay tự động mượt mà liên tục (Continuous Auto-Spin Loop)
+  useEffect(() => {
+    let lastTimestamp = performance.now();
+
+    const loop = (timestamp: number) => {
+      const dt = timestamp - lastTimestamp;
+      lastTimestamp = timestamp;
+
+      if (isAutoSpinningRef.current && !isInteractingRef.current) {
+        if (cardRef.current && cardRef.current.style.transition !== "none") {
+          cardRef.current.style.transition = "none";
+        }
+
+        // Tốc độ xoay: ~42 độ/giây (rất mượt mà, dễ quan sát cả hai mặt)
+        const speed = 0.042 * dt;
+        rotationRef.current.y = (rotationRef.current.y + speed) % 360;
+
+        // Dần đưa góc X về phẳng (0 độ)
+        rotationRef.current.x += (0 - rotationRef.current.x) * 0.05;
+
+        applyTransform(rotationRef.current.x, rotationRef.current.y);
+      }
+
+      animFrameRef.current = requestAnimationFrame(loop);
+    };
+
+    animFrameRef.current = requestAnimationFrame(loop);
+
+    return () => {
+      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+    };
+  }, [applyTransform]);
+
+  // Hẹn giờ tiếp tục tự động xoay sau 1s không tương tác
+  const scheduleResumeAutoSpin = useCallback(() => {
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+
+    resumeTimerRef.current = setTimeout(() => {
+      isInteractingRef.current = false;
+      isAutoSpinningRef.current = true;
+    }, 1000);
+  }, []);
+
+  // Tạm dừng tự động xoay ngay khi người dùng tương tác
+  const pauseAutoSpin = useCallback(() => {
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    isInteractingRef.current = true;
+    isAutoSpinningRef.current = false;
+  }, []);
+
+  // Kích hoạt transition mượt mà trong thời gian ngắn (ví dụ lật thẻ, snap)
+  const applyWithTransition = useCallback(
+    (rotX: number, rotY: number, durationMs = 500) => {
+      if (!cardRef.current) return;
+      if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+
+      cardRef.current.style.transition = `transform ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+      applyTransform(rotX, rotY);
+
+      transitionTimerRef.current = setTimeout(() => {
+        if (cardRef.current) {
+          cardRef.current.style.transition = "none";
+        }
+      }, durationMs);
+    },
+    [applyTransform],
+  );
+
   // Khi đổi category -> Kích hoạt animation rút & lật lá bài mới
   useEffect(() => {
     setIsDrawAnimating(true);
-    setFaceMode("front");
+    pauseAutoSpin();
     rotationRef.current = { x: 0, y: 0 };
+    if (cardRef.current) {
+      cardRef.current.style.transition = "none";
+    }
     applyTransform(0, 0);
 
     const timer = setTimeout(() => {
       setIsDrawAnimating(false);
+      scheduleResumeAutoSpin();
     }, 700);
 
     return () => clearTimeout(timer);
-  }, [categoryKey, applyTransform]);
+  }, [categoryKey, applyTransform, pauseAutoSpin, scheduleResumeAutoSpin]);
 
-  // Tắt gợi ý rung sau 3 giây
-  useEffect(() => {
-    const hintTimer = setTimeout(() => {
-      setShowWiggleHint(false);
-    }, 3000);
-    return () => clearTimeout(hintTimer);
-  }, []);
-
-  // Xử lý bắt đầu chạm / nhấp chuột
+  // Bắt đầu chạm / nhấp chuột
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    // Chỉ kích hoạt khi click chuột trái hoặc chạm màn hình
     if (e.button !== 0) return;
 
-    // Bắt giữ con trỏ để không bị mất khi kéo ra ngoài thẻ
     e.currentTarget.setPointerCapture(e.pointerId);
-
-    // Dừng auto-spin và hint khi người dùng chủ động tương tác
-    if (faceMode === "auto") {
-      setFaceMode("manual");
-    }
-    setShowWiggleHint(false);
+    pauseAutoSpin();
     setIsDragging(true);
+
+    if (cardRef.current) {
+      cardRef.current.style.transition = "none";
+    }
 
     pointerStartRef.current = {
       x: e.clientX,
@@ -90,13 +152,12 @@ export function InteractiveCard3D({
     };
   };
 
-  // Xử lý di chuyển chuột / kéo thẻ
+  // Di chuyển chuột / kéo thẻ
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const clientX = e.clientX;
     const clientY = e.clientY;
 
-    // Cập nhật vị trí vệt sáng phản quang (Foil Sheen)
     const normX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
     const normY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
 
@@ -108,49 +169,41 @@ export function InteractiveCard3D({
 
     // Đang kéo thẻ (Drag)
     if (isDragging && pointerStartRef.current) {
+      pauseAutoSpin();
       const deltaX = clientX - pointerStartRef.current.x;
       const deltaY = clientY - pointerStartRef.current.y;
 
-      // Độ nhạy xoay: 0.55 độ/pixel
       const sensitivity = 0.55;
       const nextY = pointerStartRef.current.rotY + deltaX * sensitivity;
-
-      // Khống chế góc trục dọc (Pitch max ±35 độ) theo Cognitive Load Theory
       const rawX = pointerStartRef.current.rotX - deltaY * sensitivity;
       const clampedX = Math.max(-35, Math.min(35, rawX));
 
       rotationRef.current = { x: clampedX, y: nextY };
-
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-      animFrameRef.current = requestAnimationFrame(() => {
-        applyTransform(clampedX, nextY);
-      });
+      applyTransform(clampedX, nextY);
       return;
     }
 
-    // Rê chuột tự do (Hover Parallax Tilt khi không kéo và không ở auto-spin)
-    if (!isDragging && faceMode !== "auto" && !isDrawAnimating) {
-      const tiltX = (0.5 - normY) * 16;
-      const baseRotY = rotationRef.current.y;
-      const tiltY = (normX - 0.5) * 16;
-
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-      animFrameRef.current = requestAnimationFrame(() => {
-        applyTransform(tiltX, baseRotY + tiltY);
-      });
+    // Hover nghiêng nhẹ (Tilt Parallax)
+    if (!isDragging && !isDrawAnimating) {
+      pauseAutoSpin();
+      scheduleResumeAutoSpin();
+      const tiltX = (0.5 - normY) * 14;
+      const tiltY = (normX - 0.5) * 14;
+      applyTransform(rotationRef.current.x + tiltX, rotationRef.current.y + tiltY);
     }
   };
 
-  // Xử lý buông chuột / kết thúc kéo
+  // Buông chuột / kết thúc kéo
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
     } catch {
-      // Bỏ qua nếu pointer capture đã tự nhả
+      // bỏ qua
     }
 
     if (!pointerStartRef.current) {
       setIsDragging(false);
+      scheduleResumeAutoSpin();
       return;
     }
 
@@ -161,44 +214,42 @@ export function InteractiveCard3D({
     setIsDragging(false);
     pointerStartRef.current = null;
 
-    // Phân biệt Click nhanh (<260ms và dịch chuyển <6px) -> Lật mặt 180°
+    // Nhấp nhanh (< 260ms & dịch chuyển < 6px) -> Lật mặt 180°
     if (duration < 260 && distance < 6) {
       handleFlipQuick();
+      scheduleResumeAutoSpin();
       return;
     }
 
-    // Snap-to-face: Hút về mặt trước (0°) hoặc mặt sau (180°) nếu góc gần chạm
+    // Snap-to-face nhẹ nhàng
     const normY = ((rotationRef.current.y % 360) + 360) % 360;
     let targetY = rotationRef.current.y;
 
-    if (normY < 45 || normY > 315) {
-      // Gần mặt trước
+    if (normY < 40 || normY > 320) {
       targetY = Math.round(rotationRef.current.y / 360) * 360;
-      setFaceMode("front");
-    } else if (normY > 135 && normY < 225) {
-      // Gần mặt sau
+    } else if (normY > 140 && normY < 220) {
       targetY = Math.round((rotationRef.current.y - 180) / 360) * 360 + 180;
-      setFaceMode("back");
-    } else {
-      setFaceMode("manual");
     }
 
     rotationRef.current = { x: 0, y: targetY };
-    applyTransform(0, targetY);
+    applyWithTransition(0, targetY, 400);
+
+    // Kích hoạt đếm ngược 1s để tự xoay tiếp
+    scheduleResumeAutoSpin();
   };
 
   const handlePointerLeave = () => {
-    if (!isDragging && faceMode !== "auto" && !isDrawAnimating) {
-      applyTransform(rotationRef.current.x, rotationRef.current.y);
+    if (!isDragging && !isDrawAnimating) {
+      applyWithTransition(rotationRef.current.x, rotationRef.current.y, 300);
       if (sheenRef.current) {
         sheenRef.current.style.opacity = "0";
       }
+      scheduleResumeAutoSpin();
     }
   };
 
   // Lật nhanh mặt trước/sau
   const handleFlipQuick = () => {
-    setShowWiggleHint(false);
     const currentY = rotationRef.current.y;
     const norm = ((currentY % 360) + 360) % 360;
     const isShowingFront = norm < 90 || norm > 270;
@@ -208,69 +259,26 @@ export function InteractiveCard3D({
       : Math.round((currentY - 180) / 360) * 360 + 360;
 
     rotationRef.current = { x: 0, y: targetY };
-    setFaceMode(isShowingFront ? "back" : "front");
-    applyTransform(0, targetY);
+    applyWithTransition(0, targetY, 500);
   };
 
-  // Điều khiển từ các nút bấm trợ năng
-  const selectFace = (mode: "front" | "back") => {
-    setShowWiggleHint(false);
-    setFaceMode(mode);
-    const targetY = mode === "front" ? 0 : 180;
-    rotationRef.current = { x: 0, y: targetY };
-    applyTransform(0, targetY);
-  };
-
-  const toggleAutoSpin = () => {
-    setShowWiggleHint(false);
-    if (faceMode === "auto") {
-      setFaceMode("front");
-      rotationRef.current = { x: 0, y: 0 };
-      applyTransform(0, 0);
-    } else {
-      setFaceMode("auto");
-      if (cardRef.current) {
-        cardRef.current.style.transform = "";
-      }
-    }
-  };
-
-  const resetRotation = () => {
-    setShowWiggleHint(false);
-    setFaceMode("front");
-    rotationRef.current = { x: 0, y: 0 };
-    applyTransform(0, 0);
-  };
-
-  // Hỗ trợ điều khiển bàn phím (WCAG 2.1.1)
+  // Điều khiển bàn phím (WCAG 2.1.1)
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    pauseAutoSpin();
     if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
       handleFlipQuick();
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      setFaceMode("manual");
       rotationRef.current.y -= 15;
-      applyTransform(rotationRef.current.x, rotationRef.current.y);
+      applyWithTransition(rotationRef.current.x, rotationRef.current.y, 250);
     } else if (e.key === "ArrowRight") {
       e.preventDefault();
-      setFaceMode("manual");
       rotationRef.current.y += 15;
-      applyTransform(rotationRef.current.x, rotationRef.current.y);
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setFaceMode("manual");
-      rotationRef.current.x = Math.min(35, rotationRef.current.x + 10);
-      applyTransform(rotationRef.current.x, rotationRef.current.y);
-    } else if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setFaceMode("manual");
-      rotationRef.current.x = Math.max(-35, rotationRef.current.x - 10);
-      applyTransform(rotationRef.current.x, rotationRef.current.y);
+      applyWithTransition(rotationRef.current.x, rotationRef.current.y, 250);
     }
+    scheduleResumeAutoSpin();
   };
-
-  const isAutoSpin = faceMode === "auto" && !isDragging && !isDrawAnimating;
 
   return (
     <div className="flex flex-col items-center">
@@ -279,7 +287,7 @@ export function InteractiveCard3D({
         <div
           ref={cardRef}
           role="region"
-          aria-label={`Thẻ 3D tương tác của bộ ${cardName}. Dùng chuột kéo hoặc phím mũi tên để xoay, phím Space hoặc Enter để lật.`}
+          aria-label={`Thẻ 3D tương tác của bộ ${cardName}. Dùng chuột kéo để xoay 360 độ, nhấp để lật hai mặt.`}
           tabIndex={0}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
@@ -289,27 +297,27 @@ export function InteractiveCard3D({
           onKeyDown={handleKeyDown}
           className={`card-3d relative aspect-[7/10] w-52 cursor-grab select-none rounded-2xl sm:w-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring ${
             isDragging ? "is-dragging cursor-grabbing" : ""
-          } ${isAutoSpin ? "card-3d-spin" : ""} ${
-            isDrawAnimating ? "card-draw-flip-anim" : ""
-          } ${showWiggleHint && !isDragging && !isAutoSpin ? "card-wiggle-hint" : ""}`}
+          } ${isDrawAnimating ? "card-draw-flip-anim" : ""}`}
         >
           {/* Mặt trước */}
-          <div className="card-3d-face absolute inset-0 overflow-hidden rounded-2xl shadow-xl ring-1 ring-black/5 dark:ring-white/10">
+          <div className="card-3d-face absolute inset-0 overflow-hidden rounded-2xl shadow-xl ring-1 ring-black/5 dark:ring-white/10 bg-card">
             <img
               src={frontImage}
               alt={`Mặt trước thẻ bài ${cardName}`}
               className="h-full w-full rounded-2xl object-cover"
               draggable={false}
+              loading="eager"
             />
           </div>
 
           {/* Mặt sau */}
-          <div className="card-3d-face card-3d-face-back absolute inset-0 overflow-hidden rounded-2xl shadow-xl ring-1 ring-black/5 dark:ring-white/10">
+          <div className="card-3d-face card-3d-face-back absolute inset-0 overflow-hidden rounded-2xl shadow-xl ring-1 ring-black/5 dark:ring-white/10 bg-card">
             <img
               src={backImage}
               alt={`Mặt sau thẻ bài ${cardName}`}
               className="h-full w-full rounded-2xl object-cover"
               draggable={false}
+              loading="eager"
             />
           </div>
 
@@ -317,66 +325,11 @@ export function InteractiveCard3D({
           <div ref={sheenRef} className="card-specular-sheen" aria-hidden="true" />
         </div>
 
-        {/* Huy hiệu gợi ý trực quan (Visual Affordance Badge) */}
-        <div className="pointer-events-none mt-3 flex items-center justify-center gap-1.5 text-center text-xs font-medium text-muted-foreground">
+        {/* Huy hiệu gợi ý trực quan */}
+        <div className="pointer-events-none mt-3.5 flex items-center justify-center gap-1.5 text-center text-xs font-medium text-muted-foreground">
           <Sparkles className="h-3.5 w-3.5 text-accent-foreground" aria-hidden="true" />
           <span>Kéo chuột xoay 360° · Nhấp để lật</span>
         </div>
-      </div>
-
-      {/* Cụm nút bấm điều khiển tiện ích & trợ năng */}
-      <div className="mt-4 flex flex-wrap justify-center gap-2">
-        <Button
-          type="button"
-          size="sm"
-          variant={faceMode === "front" ? "default" : "outline"}
-          className={
-            faceMode === "front"
-              ? "bg-accent font-semibold text-accent-foreground hover:bg-accent/90"
-              : ""
-          }
-          onClick={() => selectFace("front")}
-        >
-          Mặt trước
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant={faceMode === "back" ? "default" : "outline"}
-          className={
-            faceMode === "back"
-              ? "bg-accent font-semibold text-accent-foreground hover:bg-accent/90"
-              : ""
-          }
-          onClick={() => selectFace("back")}
-        >
-          Mặt sau
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant={faceMode === "auto" ? "default" : "outline"}
-          className={
-            faceMode === "auto"
-              ? "bg-accent font-semibold text-accent-foreground hover:bg-accent/90"
-              : ""
-          }
-          onClick={toggleAutoSpin}
-        >
-          <RefreshCw className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
-          Xoay tự động
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="text-muted-foreground hover:text-foreground"
-          onClick={resetRotation}
-          title="Đặt lại góc xoay ban đầu"
-        >
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only sm:ml-1 text-xs">Đặt lại</span>
-        </Button>
       </div>
     </div>
   );

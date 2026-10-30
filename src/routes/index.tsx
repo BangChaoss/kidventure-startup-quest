@@ -338,14 +338,6 @@ function Features() {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {group.description}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                <span className="font-semibold text-foreground">Chơi bộ này, con luyện:</span>{" "}
-                {group.practice}
-              </p>
-              <p className="mt-4 text-xs text-muted-foreground">
-                Thẻ bài mô phỏng 3D tương tác: kéo chuột xoay 360°, rê chuột nghiêng góc phản quang,
-                hoặc nhấp để lật nhanh hai mặt.
-              </p>
             </div>
           </div>
         </div>
