@@ -197,6 +197,10 @@ const cardGroups = [
       "Thẻ nhân viên: Sale, Coder, thực tập sinh… Chọn đúng người cho đúng việc, doanh thu tăng nhanh hơn.",
     practice: "Chọn người phù hợp với việc cần làm.",
     accent: "text-brand-green",
+    glowColor: "rgba(34, 197, 94, 0.28)",
+    dotColor: "#22c55e",
+    badge:
+      "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300",
   },
   {
     image: cardsSanphamUrl,
@@ -208,6 +212,10 @@ const cardGroups = [
       "Thẻ sản phẩm: từ quán cà phê đến ứng dụng AI. Sản phẩm càng giá trị thì càng cần vốn và kế hoạch để bán được.",
     practice: "Hiểu sản phẩm giá trị cao cần chuẩn bị gì.",
     accent: "text-brand-yellow",
+    glowColor: "rgba(234, 179, 8, 0.32)",
+    dotColor: "#eab308",
+    badge:
+      "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-300",
   },
   {
     image: cardsSkienThuongUrl,
@@ -219,6 +227,10 @@ const cardGroups = [
       "Thẻ bất ngờ: Black Friday, khủng hoảng, cơn sốt công nghệ… Kế hoạch cũ có thể phải thay đổi ngay lập tức.",
     practice: "Bình tĩnh điều chỉnh kế hoạch khi có thay đổi.",
     accent: "text-brand-red",
+    glowColor: "rgba(239, 68, 68, 0.28)",
+    dotColor: "#ef4444",
+    badge:
+      "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300",
   },
   {
     image: cardsNghiepvuUrl,
@@ -230,6 +242,10 @@ const cardGroups = [
       "Thẻ hành động: tuyển người, chế tác, hợp tác… hoặc sao chép ý tưởng của đối thủ (Copycats).",
     practice: "Suy nghĩ nước đi trước và đoán phản ứng của người chơi khác.",
     accent: "text-brand-green",
+    glowColor: "rgba(20, 184, 166, 0.28)",
+    dotColor: "#14b8a6",
+    badge:
+      "border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-800/60 dark:bg-teal-950/50 dark:text-teal-300",
   },
 ];
 
@@ -319,25 +335,62 @@ function Features() {
           ))}
         </div>
 
-        <div className="mt-8 rounded-2xl border border-border bg-background p-6 shadow-sm sm:p-10">
-          <div className="mx-auto flex max-w-xl flex-col items-center text-center">
-            <InteractiveCard3D
-              frontImage={group.front}
-              backImage={group.back}
-              cardName={group.name}
-              accentColor={group.accent}
-              categoryKey={group.name}
+        <div className="relative mt-8 rounded-[2rem] p-[1px] bg-gradient-to-b from-white/90 via-border/60 to-border/30 dark:from-white/20 dark:via-white/5 dark:to-transparent shadow-[0_20px_60px_-15px_rgba(0,0,0,0.07)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)]">
+          <div className="relative overflow-hidden rounded-[calc(2rem-1px)] bg-gradient-to-b from-card/95 via-card/85 to-card/95 backdrop-blur-2xl p-7 sm:p-12 md:p-14">
+            {/* Dynamic ambient spotlight halo */}
+            <div
+              className="pointer-events-none absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[500px] h-[340px] sm:h-[500px] rounded-full blur-[90px] transition-all duration-700 ease-out opacity-80"
+              style={{
+                background: `radial-gradient(circle, ${group.glowColor} 0%, rgba(255,255,255,0) 70%)`,
+              }}
+              aria-hidden="true"
             />
-            <div className="mt-6 flex flex-col items-center">
-              <h3 className="font-heading text-2xl font-extrabold text-primary sm:text-3xl">
-                Thẻ mẫu — {group.name}
-              </h3>
-              <span className={`mt-1.5 inline-block text-sm font-semibold ${group.accent}`}>
-                {group.count}
-              </span>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                {group.description}
-              </p>
+
+            {/* Specular top light shimmer */}
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/80 dark:via-white/20 to-transparent"
+              aria-hidden="true"
+            />
+
+            {/* Decorative subtle ambient circle accent */}
+            <div
+              className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full blur-3xl opacity-30 transition-all duration-700"
+              style={{ background: group.glowColor }}
+              aria-hidden="true"
+            />
+
+            {/* Inner Content */}
+            <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center text-center">
+              {/* Category indicator chip */}
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/80 px-3.5 py-1 text-xs font-semibold backdrop-blur-md shadow-xs">
+                <span
+                  className="h-2 w-2 rounded-full animate-pulse transition-colors duration-500"
+                  style={{ backgroundColor: group.dotColor }}
+                />
+                <span className="text-muted-foreground">Mô phỏng 3D tương tác</span>
+              </div>
+
+              <InteractiveCard3D
+                frontImage={group.front}
+                backImage={group.back}
+                cardName={group.name}
+                accentColor={group.accent}
+                categoryKey={group.name}
+              />
+
+              <div className="mt-8 flex flex-col items-center">
+                <div
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold tracking-wide transition-colors duration-500 ${group.badge}`}
+                >
+                  {group.count}
+                </div>
+                <h3 className="mt-3 font-heading text-2xl font-extrabold text-primary sm:text-3xl">
+                  Thẻ mẫu — {group.name}
+                </h3>
+                <p className="mt-3.5 max-w-lg text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {group.description}
+                </p>
+              </div>
             </div>
           </div>
         </div>
