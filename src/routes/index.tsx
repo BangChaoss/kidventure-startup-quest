@@ -362,13 +362,6 @@ function Features() {
             {/* Inner Content */}
             <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center text-center">
               {/* Category indicator chip */}
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/80 px-3.5 py-1 text-xs font-semibold backdrop-blur-md shadow-xs">
-                <span
-                  className="h-2 w-2 rounded-full animate-pulse transition-colors duration-500"
-                  style={{ backgroundColor: group.dotColor }}
-                />
-                <span className="text-muted-foreground">Mô phỏng 3D tương tác</span>
-              </div>
 
               <InteractiveCard3D
                 frontImage={group.front}
