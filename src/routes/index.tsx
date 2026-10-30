@@ -319,8 +319,8 @@ function Features() {
           ))}
         </div>
 
-        <div className="mt-8 rounded-2xl border border-border bg-background p-6 shadow-sm sm:p-8">
-          <div className="flex flex-col items-center gap-8 md:flex-row md:gap-12">
+        <div className="mt-8 rounded-2xl border border-border bg-background p-6 shadow-sm sm:p-10">
+          <div className="mx-auto flex max-w-xl flex-col items-center text-center">
             <InteractiveCard3D
               frontImage={group.front}
               backImage={group.back}
@@ -328,11 +328,11 @@ function Features() {
               accentColor={group.accent}
               categoryKey={group.name}
             />
-            <div className="text-center md:text-left">
-              <h3 className="font-heading text-2xl font-extrabold text-primary">
+            <div className="mt-6 flex flex-col items-center">
+              <h3 className="font-heading text-2xl font-extrabold text-primary sm:text-3xl">
                 Thẻ mẫu — {group.name}
               </h3>
-              <span className={`mt-1 inline-block text-sm font-semibold ${group.accent}`}>
+              <span className={`mt-1.5 inline-block text-sm font-semibold ${group.accent}`}>
                 {group.count}
               </span>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">

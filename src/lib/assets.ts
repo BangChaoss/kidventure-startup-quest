@@ -27,22 +27,22 @@ export const cardsSkienDacbietUrl = "https://i.postimg.cc/d1YNkHyC/MVP-(5).png";
 // Bộ thẻ Nghiệp vụ (20 lá)
 export const cardsNghiepvuUrl = "https://i.postimg.cc/vBs2gqVx/MVP-(6).png";
 
-// ---- Thẻ mẫu xoay 3D (mặt trước từng bộ + mặt sau bộ Xây dựng/Biến động)
-// Được phân phối trực tiếp từ public/cards/ tốc độ cao, không phụ thuộc Lovable proxy
+// ---- Thẻ mẫu xoay 3D (Ảnh gốc nguyên bản 100%, không chỉnh sửa)
+// Được phân phối trực tiếp từ public/cards/ tốc độ cao và ổn định tuyệt đối
 // Mặt trước thẻ Nhân viên Sale (bộ Nhân sự)
-export const cardNhansuFrontUrl = "/cards/nhan-su-a.png";
+export const cardNhansuFrontUrl = "/cards/card-nhansu-front.png";
 
 // Mặt trước thẻ Monopoly (bộ Sản phẩm)
-export const cardSanphamFrontUrl = "/cards/san-pham-monopoly.png";
+export const cardSanphamFrontUrl = "/cards/card-sanpham-front.png";
 
 // Mặt trước thẻ Sự kiện (bộ Sự kiện)
-export const cardSkienFrontUrl = "/cards/su-kien-1.png";
+export const cardSkienFrontUrl = "/cards/card-skien-front.png";
 
-// Mặt trước thẻ Nghiệp vụ (bộ Nghiệp vụ)
-export const cardNghiepvuFrontUrl = "/cards/nghiep-vu-2.png";
+// Mặt trước thẻ Chế tác (bộ Nghiệp vụ)
+export const cardNghiepvuFrontUrl = "/cards/card-nghiepvu-front.png";
 
-// Mặt sau thẻ — bộ Xây dựng (Nhân sự + Sản phẩm)
+// Mặt sau thẻ — bộ Xây dựng (Nhân sự + Sản phẩm) - Ảnh gốc nguyên bản
 export const cardBackXaydungUrl = "/cards/card-back-xaydung.png";
 
-// Mặt sau thẻ — bộ Biến động (Sự kiện + Nghiệp vụ)
+// Mặt sau thẻ — bộ Biến động (Sự kiện + Nghiệp vụ) - Ảnh gốc nguyên bản
 export const cardBackBiendongUrl = "/cards/card-back-biendong.png";

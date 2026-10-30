@@ -6,7 +6,8 @@
 > 1. Nâng cấp thẻ bài 3D tương tác bằng chuột trong phần Luật chơi (`#luat-choi`).
 > 2. Khắc phục triệt để các lỗi/cảnh báo trong app (Prettier CRLF, TanStack inputValidator).
 > 3. Loại bỏ hoàn toàn Lovable (100% Decoupling) và cấu hình Nitro build tối ưu tự động cho Vercel.
-> 4. Xóa bỏ các nút bấm phụ trợ, thiết lập tự động xoay mặc định (nghỉ 1s sau tương tác thì xoay tiếp), sửa lỗi ảnh thẻ 404 bằng ảnh tĩnh cục bộ `public/cards/`, xóa bỏ các đoạn văn bản mô tả thừa.
+> 4. Xóa bỏ các nút bấm phụ trợ, thiết lập tự động xoay mặc định (nghỉ 1s sau tương tác thì xoay tiếp), xóa bỏ các đoạn văn bản mô tả thừa.
+> 5. Sử dụng 100% ảnh mặt trước và mặt sau thẻ bài gốc nguyên bản không can thiệp chỉnh sửa; đổi bố cục đưa ảnh thẻ vào trung tâm (center) và phần miêu tả đặt ở bên dưới.
 
 ---
 
@@ -45,27 +46,38 @@
 
 ## 3. Tinh Chỉnh Giao Diện & Khắc Phục Lỗi Ảnh Hiển Thị Thẻ
 
-### 3.1. Khắc Phục Triệt Để Lỗi Ảnh Thẻ Bài Không Hiển Thị (Broken Image)
-* **Nguyên nhân:** URL cũ trong `src/lib/assets.ts` dùng đường dẫn proxy nội bộ Lovable (`/__l5e/assets-v1/...`). Khi tách khỏi Lovable, các URL này bị trả về 404.
-* **Giải pháp:** 
-  - Khai thác kho ảnh bài gốc có sẵn trong `public/cards/`: `nhan-su-a.png`, `san-pham-monopoly.png`, `su-kien-1.png`, `nghiep-vu-2.png`.
-  - Cắt tách ảnh mặt sau thẻ bài gốc (`MVP-(1).png`) thành 2 file mặt sau chuẩn tỉ lệ bài đứng: `public/cards/card-back-xaydung.png` và `public/cards/card-back-biendong.png`.
-  - Cập nhật `src/lib/assets.ts` trỏ trực tiếp đến `/cards/*`, hiển thị tức thì, ổn định tuyệt đối trên mọi nền tảng không cần phụ thuộc bên ngoài.
-
-### 3.2. Chế Độ Xoay Tự Động Mặc Định & Tự Tiếp Tục Sau 1s
+### 3.1. Chế Độ Xoay Tự Động Mặc Định & Tự Tiếp Tục Sau 1s
 * Xóa bỏ các nút bấm `[Mặt trước]`, `[Mặt sau]`, `[Xoay tự động]`, `[Đặt lại]`.
 * Thẻ bài luôn tự động xoay liên tục 360° với tốc độ êm ái (~42°/giây) bằng `requestAnimationFrame`.
 * Khi người dùng tương tác (rê chuột hover, nhấp giữ chuột kéo drag hoặc dùng phím), thẻ lập tức dừng xoay để người dùng tự do điều khiển.
 * Ngay sau khi người dùng ngừng tương tác đúng 1 giây (`1000ms idle timer`), thẻ tự động tiếp tục xoay mượt mà.
 
-### 3.3. Dọn Dẹp Các Đoạn Văn Bản Thừa
+### 3.2. Dọn Dẹp Các Đoạn Văn Bản Thừa
 * Trong `src/routes/index.tsx`, đã loại bỏ hoàn toàn 2 dòng text thừa theo yêu cầu:
   - `"Chơi bộ này, con luyện: Chọn người phù hợp với việc cần làm."`
   - `"Thẻ bài mô phỏng 3D tương tác: kéo chuột xoay 360°, rê chuột nghiêng góc phản quang, hoặc nhấp để lật nhanh hai mặt."`
 
 ---
 
-## 4. Kết Quả Kiểm Thử Toàn Diện
+## 4. Khôi Phục Ảnh Gốc Nguyên Bản & Đổi Bố Cục Thẻ Ở Trung Tâm
+
+### 4.1. Ảnh Gốc Nguyên Bản 100% (Không Sửa Đổi, Không Cắt Cúp)
+* Tải lại nguyên vẹn toàn bộ 6 file ảnh gốc do người dùng tải lên ban đầu từ máy chủ lưu trữ (kích thước chuẩn 665 x 1037):
+  - `public/cards/card-nhansu-front.png` (Mặt trước thẻ Sale)
+  - `public/cards/card-sanpham-front.png` (Mặt trước thẻ Monopoly)
+  - `public/cards/card-skien-front.png` (Mặt trước thẻ Xu hướng công nghệ)
+  - `public/cards/card-nghiepvu-front.png` (Mặt trước thẻ Chế tác)
+  - `public/cards/card-back-xaydung.png` (Mặt sau bộ Xây dựng - Ảnh gốc nguyên vẹn)
+  - `public/cards/card-back-biendong.png` (Mặt sau bộ Biến động - Ảnh gốc nguyên vẹn)
+* Cập nhật `src/lib/assets.ts` ánh xạ đúng các file ảnh gốc tĩnh, độc lập hoàn toàn và hiển thị tức thì.
+
+### 4.2. Bố Cục Đặt Thẻ Ở Trung Tâm & Miêu Tả Ở Dưới
+* Cập nhật container trong `src/routes/index.tsx`: Chuyển từ dàn ngang (`flex-row`) sang căn giữa đối xứng hoàn toàn (`flex-col items-center text-center mx-auto max-w-xl`).
+* Thẻ 3D nằm chính giữa khối hiển thị, ngay bên dưới là tiêu đề tên bộ thẻ, số lượng lá bài và đoạn văn bản mô tả.
+
+---
+
+## 5. Kết Quả Kiểm Thử Toàn Diện
 
 1. **`npx tsc --noEmit`**: **0 errors (Pass)**.
 2. **`npm run lint`**: **0 errors (Pass)**.
