@@ -157,3 +157,9 @@ Theo yêu cầu thẩm mỹ của người dùng ("Cái viền bao quanh thẻ d
 >    - `npm run lint`: 0 errors.
 >    - `npm run build`: Client và Nitro SSR Server hoàn tất thành công 100%.
 
+>
+> 5. **Đồng Bộ & Đẩy Mã Nguồn (Git Push):**
+>    - Commit: `2e8ae69 feat(cards): apply frosted teaser blur to card art and text`.
+>    - Rebase mượt mà cùng các commit cập nhật nội dung trên nhánh remote `origin/main`.
+>    - Kiểm tra kiểm thử sau rebase đạt chuẩn 100% không xung đột.
+>    - Push thành công lên GitHub `origin/main` (`5ab58f6..2e8ae69`).
