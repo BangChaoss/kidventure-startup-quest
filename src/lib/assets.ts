@@ -12,20 +12,20 @@ export const logoUrl = "https://i.postimg.cc/ydHpgQZD/MVP-(7).png";
 // Mặt sau thẻ bài (2 bộ Xây dựng / Biến động) — ảnh gốc tổng hợp
 export const cardBacksUrl = "https://i.postimg.cc/ZRSsB7dP/MVP-(1).png";
 
-// Bộ thẻ Nhân sự (54 lá)
-export const cardsNhansuUrl = "https://i.postimg.cc/G2Cg87yF/MVP-(2).png";
+// Bộ thẻ Nhân sự (54 lá) — ảnh làm mờ teaser (bảo vệ tranh & text lá bài)
+export const cardsNhansuUrl = "/cards/cards-nhansu-blurred.png";
 
-// Bộ thẻ Sản phẩm (38 lá)
-export const cardsSanphamUrl = "https://i.postimg.cc/mDspzXHM/MVP-(3).png";
+// Bộ thẻ Sản phẩm (38 lá) — ảnh làm mờ teaser (bảo vệ tranh & text lá bài)
+export const cardsSanphamUrl = "/cards/cards-sanpham-blurred.png";
 
-// Bộ thẻ Sự kiện thường (10 lá)
-export const cardsSkienThuongUrl = "https://i.postimg.cc/RFBp6sHH/MVP-(4).png";
+// Bộ thẻ Sự kiện thường (10 lá) — ảnh làm mờ teaser (bảo vệ tranh & text lá bài)
+export const cardsSkienThuongUrl = "/cards/cards-skien-blurred.png";
 
 // Bộ thẻ Sự kiện đặc biệt (10 lá) — chưa dùng trên trang
 export const cardsSkienDacbietUrl = "https://i.postimg.cc/d1YNkHyC/MVP-(5).png";
 
-// Bộ thẻ Nghiệp vụ (20 lá)
-export const cardsNghiepvuUrl = "https://i.postimg.cc/vBs2gqVx/MVP-(6).png";
+// Bộ thẻ Nghiệp vụ (20 lá) — ảnh làm mờ teaser (bảo vệ tranh & text lá bài)
+export const cardsNghiepvuUrl = "/cards/cards-nghiepvu-blurred.png";
 
 // ---- Thẻ mẫu xoay 3D (Ảnh gốc nguyên bản 100%, không chỉnh sửa)
 // Được phân phối trực tiếp từ public/cards/ tốc độ cao và ổn định tuyệt đối

@@ -113,3 +113,47 @@ Theo yêu cầu thẩm mỹ của người dùng ("Cái viền bao quanh thẻ d
 1. **`npx tsc --noEmit`**: **0 errors (Pass)**.
 2. **`npm run lint`**: **0 errors, 8 warnings vô hại Fast Refresh của Radix UI gốc (Pass)**.
 3. **`npm run build`**: **Build thành công 100% cả Client và Nitro Server**.
+
+---
+
+# Nhật Ký Thực Hiện: Làm Mờ Nội Dung (Ảnh Minh Họa & Text) Của 4 Bộ Thẻ Bài
+
+> **Thời gian:** 05/11/2026  
+> **Phiên làm việc:** 3b271a45-c6b1-4c22-895d-199b17c3332d  
+> **Nội dung:**  
+> - Tiếp nhận yêu cầu: Làm mờ các lá bài trong hình ảnh của 4 nhóm thẻ (Nhân sự, Sản phẩm, Sự kiện, Nghiệp vụ), lưu ý chỉ làm mờ phần hình ảnh và text bên trong lá bài.  
+> - Làm rõ 4 tiêu chí cốt lõi cùng người dùng:
+>   1. Phạm vi: Chỉ làm mờ phần ruột thẻ (tranh minh họa + chữ nội dung bên trong từng thẻ), giữ nguyên viền thẻ, chữ cái/cấp độ (A, B, C...), tiêu đề nhóm trên cùng và số lượng lá bài dưới chân thẻ.
+>   2. Mức độ mờ: Mờ vừa đủ (Frosted Teaser) — thấy phảng phất hình dáng bố cục nhưng chữ bị nhòe hoàn toàn, không thể sao chép hay đọc chi tiết.
+>   3. Thẻ 3D tương tác: Giữ nguyên rõ nét 100% cho trải nghiệm xoay lật thực tế.
+>   4. Lưu trữ: Phân phối trực tiếp từ `public/cards/` siêu tốc, cập nhật tập trung tại `src/lib/assets.ts`.
+>
+> ---
+>
+> ### Chi Tiết Thực Hiện:
+>
+> 1. **Phân Tích & Xác Định Tọa Độ Pixel Của 4 Bộ Bài:**
+>    - **Nhân sự (`cards-nhansu.png` - 1268 x 845):** 5 lá bài hàng đơn (Y: 270 → 635), các cột X: [33..257], [280..504], [528..746], [769..988], [1015..1232]. Giữ nguyên badge chữ cái A, B, C, D, E và viền ngoài.
+>    - **Sự kiện (`cards-skien.png` - 1271 x 848):** 5 lá bài hàng đơn (Y: 265 → 590), các cột X: [58..246], [302..486], [548..732], [790..974], [1021..1205]. Giữ nguyên icon đỉnh thẻ và nhãn số lượng 2 lá.
+>    - **Nghiệp vụ (`cards-nghiepvu.png` - 1271 x 848):** 6 lá bài hàng đơn (Y: 255 → 505), các cột X: [57..222], [259..422], [466..629], [666..829], [862..1024], [1047..1205]. Giữ nguyên viền và phân loại.
+>    - **Sản phẩm (`cards-sanpham.png` - 1271 x 848):**
+>      - Hàng 1 (8 lá cấp C & B - Y: 160 → 405): X: [33..174], [181..325], [331..474], [483..636], [645..802], [814..956], [961..1096], [1102..1237].
+>      - Hàng 2 (4 lá cấp S & Monopoly - Y: 485 → 740): X: [35..215], [227..398], [409..585], [602..806].
+>
+> 2. **Xử Lý Làm Mờ Frosted Bicubic (Thuật Toán Downsample & HighQualityBicubic):**
+>    - Áp dụng bộ lọc thu phóng Bicubic mịn màng lên từng bounding box của ruột lá bài.
+>    - Không làm mờ thô ráp mà tạo hiệu ứng kính mờ (Frosted Teaser) thẩm mỹ cao.
+>    - Xuất bản 4 tệp ảnh tĩnh mới:
+>      - `public/cards/cards-nhansu-blurred.png`
+>      - `public/cards/cards-sanpham-blurred.png`
+>      - `public/cards/cards-skien-blurred.png`
+>      - `public/cards/cards-nghiepvu-blurred.png`
+>
+> 3. **Cập Nhật Điểm Truy Xuất `src/lib/assets.ts`:**
+>    - Chuyển `cardsNhansuUrl`, `cardsSanphamUrl`, `cardsSkienThuongUrl`, `cardsNghiepvuUrl` sang liên kết nội bộ `public/cards/` mới.
+>
+> 4. **Kiểm Thử Nghiêm Ngặt:**
+>    - `npx tsc --noEmit`: 0 errors.
+>    - `npm run lint`: 0 errors.
+>    - `npm run build`: Client và Nitro SSR Server hoàn tất thành công 100%.
+
