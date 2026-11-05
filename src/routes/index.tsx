@@ -130,12 +130,8 @@ function Hero() {
             Ván chơi đầu tiên, bài học khởi nghiệp đầu đời
           </h1>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Nếu được tự xây dựng một doanh nghiệp, bạn sẽ bắt đầu từ đâu?
-
-Trong Life on Board, người chơi bước vào vai nhà sáng lập, xây dựng đội ngũ, phát triển sản phẩm và đưa ra những quyết định để tạo ra doanh thu. Nhưng thị trường luôn thay đổi, và một chiến lược tốt chưa chắc đã đủ để giành chiến thắng.
-
-Mỗi lá bài mở ra một cơ hội. Mỗi quyết định đều có sự đánh đổi. Liệu bạn có thể đưa doanh nghiệp của mình đi đến cuối ván với kết quả tốt nhất?
-
+            Life On Board đưa người chơi vào vai nhà sáng lập: tuyển nhân sự, phát triển sản phẩm và
+            vượt qua biến động thị trường — trong một ván chơi 20–30 phút cùng gia đình hoặc bạn bè.
           </p>
           <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
