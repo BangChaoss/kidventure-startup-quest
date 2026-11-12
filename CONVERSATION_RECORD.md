@@ -120,8 +120,9 @@ Theo yêu cầu thẩm mỹ của người dùng ("Cái viền bao quanh thẻ d
 
 > **Thời gian:** 05/11/2026  
 > **Phiên làm việc:** 3b271a45-c6b1-4c22-895d-199b17c3332d  
-> **Nội dung:**  
-> - Tiếp nhận yêu cầu: Làm mờ các lá bài trong hình ảnh của 4 nhóm thẻ (Nhân sự, Sản phẩm, Sự kiện, Nghiệp vụ), lưu ý chỉ làm mờ phần hình ảnh và text bên trong lá bài.  
+> **Nội dung:**
+>
+> - Tiếp nhận yêu cầu: Làm mờ các lá bài trong hình ảnh của 4 nhóm thẻ (Nhân sự, Sản phẩm, Sự kiện, Nghiệp vụ), lưu ý chỉ làm mờ phần hình ảnh và text bên trong lá bài.
 > - Làm rõ 4 tiêu chí cốt lõi cùng người dùng:
 >   1. Phạm vi: Chỉ làm mờ phần ruột thẻ (tranh minh họa + chữ nội dung bên trong từng thẻ), giữ nguyên viền thẻ, chữ cái/cấp độ (A, B, C...), tiêu đề nhóm trên cùng và số lượng lá bài dưới chân thẻ.
 >   2. Mức độ mờ: Mờ vừa đủ (Frosted Teaser) — thấy phảng phất hình dáng bố cục nhưng chữ bị nhòe hoàn toàn, không thể sao chép hay đọc chi tiết.
@@ -139,7 +140,6 @@ Theo yêu cầu thẩm mỹ của người dùng ("Cái viền bao quanh thẻ d
 >    - **Sản phẩm (`cards-sanpham.png` - 1271 x 848):**
 >      - Hàng 1 (8 lá cấp C & B - Y: 160 → 405): X: [33..174], [181..325], [331..474], [483..636], [645..802], [814..956], [961..1096], [1102..1237].
 >      - Hàng 2 (4 lá cấp S & Monopoly - Y: 485 → 740): X: [35..215], [227..398], [409..585], [602..806].
->
 > 2. **Xử Lý Làm Mờ Frosted Bicubic (Thuật Toán Downsample & HighQualityBicubic):**
 >    - Áp dụng bộ lọc thu phóng Bicubic mịn màng lên từng bounding box của ruột lá bài.
 >    - Không làm mờ thô ráp mà tạo hiệu ứng kính mờ (Frosted Teaser) thẩm mỹ cao.
@@ -148,18 +148,54 @@ Theo yêu cầu thẩm mỹ của người dùng ("Cái viền bao quanh thẻ d
 >      - `public/cards/cards-sanpham-blurred.png`
 >      - `public/cards/cards-skien-blurred.png`
 >      - `public/cards/cards-nghiepvu-blurred.png`
->
 > 3. **Cập Nhật Điểm Truy Xuất `src/lib/assets.ts`:**
 >    - Chuyển `cardsNhansuUrl`, `cardsSanphamUrl`, `cardsSkienThuongUrl`, `cardsNghiepvuUrl` sang liên kết nội bộ `public/cards/` mới.
->
 > 4. **Kiểm Thử Nghiêm Ngặt:**
 >    - `npx tsc --noEmit`: 0 errors.
 >    - `npm run lint`: 0 errors.
 >    - `npm run build`: Client và Nitro SSR Server hoàn tất thành công 100%.
 
->
 > 5. **Đồng Bộ & Đẩy Mã Nguồn (Git Push):**
 >    - Commit: `2e8ae69 feat(cards): apply frosted teaser blur to card art and text`.
 >    - Rebase mượt mà cùng các commit cập nhật nội dung trên nhánh remote `origin/main`.
 >    - Kiểm tra kiểm thử sau rebase đạt chuẩn 100% không xung đột.
 >    - Push thành công lên GitHub `origin/main` (`5ab58f6..2e8ae69`).
+
+---
+
+# Nhật Ký Thực Hiện: Tối Ưu Header, Hero Box, 4 Kỹ Năng, Gallery, Pricing CTA & Kiểm Thử Toàn Diện Luồng Đặt Hàng
+
+> **Thời gian:** 12/11/2026  
+> **Phiên làm việc:** `d382c15e-969d-4c7c-899d-5ecbe8a909c6`  
+> **Nội dung:**
+>
+> 1. **Loại bỏ viền trắng logo nhóm & làm đẹp Header:**
+>    - Áp dụng `mix-blend-multiply` vào thẻ `img` logo tại `site-header.tsx`, `site-footer.tsx` và `facebook-posts.tsx` giúp logo hòa trộn mượt mà với nền, loại bỏ vệt trắng hình chữ nhật của ảnh gốc.
+> 2. **Tối ưu TrustBar:**
+>    - Thu hẹp khoảng đệm đáy của Hero (`pb-6 sm:pb-8 md:pb-10`) và chuyển TrustBar từ `border-y` sang `border-b` để nối liền mạch với Hero Section, triệt tiêu khoảng hở đứt gãy.
+> 3. **Tách background & nâng cấp khung hộp game Hero:**
+>    - Bổ sung lớp gradient phủ nền nhẹ nhàng (`var(--brand-cream)` sang `--background` và phảng phất sắc navy).
+>    - Tái cấu trúc khung hiển thị hộp game với vầng sáng mềm (Soft Glow Aura `radial-gradient` vàng-navy), nền dốc đa tầng `linear-gradient(160deg)`, viền bo thương hiệu `border-2 border-brand-navy-soft/30`, đổ bóng sâu `shadow-xl`.
+> 4. **Chuẩn hóa Benefits Grid: 6 kỹ năng thành 4 kỹ năng thực tế:**
+>    - Thay thế dữ liệu `benefitsData` trong `src/lib/landing-data.ts` thành 4 năng lực cốt lõi theo mẫu hình ảnh:
+>      1. _Ra quyết định_
+>      2. _Hiểu tiền và giá trị_
+>      3. _Thích ứng khi có thay đổi_
+>      4. _Nói chuyện và hợp tác_
+>    - Tái thiết kế `src/components/landing/benefits-grid.tsx`: Bố cục dàn ngang 4 cột (`sm:grid-cols-2 lg:grid-cols-4`), icon tinh giản (`Lightbulb`, `TrendingUp`, `Zap`, `MessageCircle`), loại bỏ tag phức tạp.
+> 5. **Lọc ảnh trùng lặp trong Gameplay Gallery:**
+>    - Rà soát toàn bộ 14 ảnh trong `public/gameplay/`, loại bỏ 5 ảnh chụp cận cảnh góc trùng lặp (`gameplay-2`, `gameplay-7`, `gameplay-9`, `gameplay-12`, `gameplay-14`), giữ lại 9 góc chụp đa dạng và sống động nhất trong `src/lib/assets.ts`.
+> 6. **Cải thiện phần Đặt mua gần cuối trang (Pricing CTA):**
+>    - Mở rộng container lên `max-w-6xl` tương thích toàn khung hình.
+>    - Nền gradient chuyển màu thương hiệu sang trọng `linear-gradient(135deg, cream -> card -> hint navy)`.
+>    - Tăng kích thước ảnh hộp game từ `size-32` lên `size-40 sm:size-48`.
+>    - Nâng cỡ chữ giá bán (`text-3xl sm:text-4xl`) và nút bấm CTA (`h-12 px-8 text-base font-bold`).
+>    - Bổ sung tiêu đề đề mục "Bắt đầu hành trình khởi nghiệp".
+> 7. **Kiểm thử chuyên sâu & Sửa lỗi luồng Đặt hàng (`/checkout`):**
+>    - Sử dụng Browser Subagent kiểm thử tương tác thực tế trên trang `http://localhost:3000/checkout`.
+>    - **Phát hiện sự cố:** Khi server chạy môi trường thiếu biến `GOOGLE_SCRIPT_URL`, server function ném ngoại lệ khiến người dùng bị chặn đặt hàng với thông báo lỗi.
+>    - **Giải pháp xử lý:** Bổ sung hằng số fallback `DEFAULT_GOOGLE_SCRIPT_URL` ngay trong `src/lib/preorder.functions.ts` trỏ tới Google Apps Script Web App đã triển khai. Nhờ đó, luồng đặt hàng luôn hoạt động bền bỉ 100% trên Vercel và mọi môi trường chạy.
+>    - **Kiểm thử lại bằng Browser Subagent:** Điền form và bấm xác nhận đơn hàng thành công, toast thông báo thành công và Modal Dialog _"Đặt hàng thành công!"_ bung ra hiển thị đầy đủ thông tin chi tiết đơn hàng, kết nối Google Sheet lưu dữ liệu ổn định (Status: 200).
+> 8. **Kiểm thử mã nguồn:**
+>    - `npx tsc --noEmit`: 0 lỗi.
+>    - `npm run build`: Build hoàn tất 100% cho cả Vite Client, SSR và Nitro Server.

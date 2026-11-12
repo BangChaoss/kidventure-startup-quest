@@ -76,21 +76,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Life On Board — Board game khởi nghiệp cho học sinh cấp 2" },
+      { title: "Life On Board — Board game giáo dục khởi nghiệp cho học sinh" },
       {
         name: "description",
         content:
-          "Board game giáo dục khởi nghiệp cho học sinh cấp 2: 3–6 người chơi, 20–30 phút. Đã chính thức mở bán.",
+          "Board game giáo dục khởi nghiệp cho học sinh và gia đình: 3–6 người chơi, 11+ tuổi, 20–30 phút. Đã chính thức mở bán toàn quốc.",
       },
       { name: "author", content: "Life On Board" },
       {
         property: "og:title",
-        content: "Life On Board — Board game khởi nghiệp cho học sinh cấp 2",
+        content: "Life On Board — Board game giáo dục khởi nghiệp",
       },
       {
         property: "og:description",
         content:
-          "Tuyển nhân sự, ra sản phẩm, vượt biến động thị trường — trong một ván chơi 20–30 phút.",
+          "Tuyển nhân sự, ra sản phẩm, vượt biến động thị trường — trong một ván chơi 20–30 phút cùng gia đình và bạn bè.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -107,6 +107,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.gstatic.com",
         crossOrigin: "anonymous",
       },
+      { rel: "dns-prefetch", href: "https://i.postimg.cc" },
+      { rel: "dns-prefetch", href: "https://www.facebook.com" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap",

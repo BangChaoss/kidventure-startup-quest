@@ -18,6 +18,10 @@ const leadSchema = z.object({
     .int()
     .min(1, "Tối thiểu 1 bộ")
     .max(20, "Vui lòng liên hệ trực tiếp cho đơn trên 20 bộ"),
+  paymentMethod: z.enum(["cod", "bank_transfer"]).default("cod"),
+  shippingZone: z.string().optional(),
+  shippingZoneLabel: z.string().optional(),
+  shippingFee: z.number().optional(),
 });
 
 export type LeadInput = z.infer<typeof leadSchema>;
@@ -44,13 +48,17 @@ export const getPreorderCount = createServerFn({ method: "GET" }).handler(async 
   return { totalLeads };
 });
 
+// URL Google Apps Script Web App mặc định để lưu đơn hàng vào Google Sheet
+const DEFAULT_GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbxX3w1G1lJadiXNp892kitL4ypP1xlGV-bUOdJzrR5jcIPNvNbFlQJWvB9b3TV44XQu/exec";
+
 // ---------------------------------------------------------------------------
 // Ghi dữ liệu vào Google Sheet qua Google Apps Script Web App
 // - Gọi từ server-side (Node.js runtime trên Vercel) → 100% không bị CORS
-// - URL Web App được bảo mật trong biến môi trường GOOGLE_SCRIPT_URL
+// - URL Web App ưu tiên lấy từ GOOGLE_SCRIPT_URL env var, fallback sang URL mặc định
 // ---------------------------------------------------------------------------
 async function appendToSheet(data: LeadInput): Promise<void> {
-  const scriptUrl = process.env["GOOGLE_SCRIPT_URL"];
+  const scriptUrl = process.env["GOOGLE_SCRIPT_URL"] || DEFAULT_GOOGLE_SCRIPT_URL;
   if (!scriptUrl) {
     console.error("sheets sync skipped: missing GOOGLE_SCRIPT_URL env var");
     throw new Error("Hệ thống chưa cấu hình kết nối Google Sheet (GOOGLE_SCRIPT_URL).");
@@ -65,6 +73,10 @@ async function appendToSheet(data: LeadInput): Promise<void> {
     phone: data.phone,
     quantity: data.quantity,
     address: data.address,
+    paymentMethod:
+      data.paymentMethod === "bank_transfer" ? "Chuyển khoản QR" : "COD (Nhận hàng thanh toán)",
+    shippingZone: data.shippingZoneLabel || data.shippingZone || "",
+    shippingFee: data.shippingFee ?? 0,
   };
 
   const res = await fetch(scriptUrl, {

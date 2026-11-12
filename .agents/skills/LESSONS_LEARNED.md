@@ -57,6 +57,6 @@ And then the team just... made it happen. People stayed late without being asked
 
 ---
 
-> *"Everyone has a plan until they get punched in the mouth."* — Mike Tyson
+> _"Everyone has a plan until they get punched in the mouth."_ — Mike Tyson
 >
 > Our plan survived the first punch. Now the real fight begins.

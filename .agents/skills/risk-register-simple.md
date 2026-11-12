@@ -19,13 +19,14 @@ This risk register helps you identify, assess, and manage potential problems tha
 
 ## Risk Scoring Guide
 
-| Probability | Impact | How to Score |
-|------------|--------|-------------|
-| **High (3)** | **High (3)** | Probability × Impact = Risk Score |
+| Probability    | Impact         | How to Score                       |
+| -------------- | -------------- | ---------------------------------- |
+| **High (3)**   | **High (3)**   | Probability × Impact = Risk Score  |
 | **Medium (2)** | **Medium (2)** | Example: Medium (2) × High (3) = 6 |
-| **Low (1)** | **Low (1)** | Higher score = Higher priority |
+| **Low (1)**    | **Low (1)**    | Higher score = Higher priority     |
 
 **Priority Levels**:
+
 - **Critical (7-9)**: Immediate attention required
 - **High (5-6)**: Actively manage
 - **Medium (3-4)**: Monitor regularly
@@ -33,18 +34,18 @@ This risk register helps you identify, assess, and manage potential problems tha
 
 ## Risk Register Table
 
-| ID | Risk Description | Category | Probability (1-3) | Impact (1-3) | Risk Score | Response Strategy | Mitigation Plan | Owner | Status | Last Update |
-|----|-----------------|----------|-------------------|--------------|------------|-------------------|-----------------|-------|--------|------------|
-| R-01 | [Example] Key team member leaves project | Resource | 2 (Medium) | 3 (High) | 6 | Mitigate | Cross-train team members; Document key knowledge; Identify backup resources | Project Manager | Active | YYYY-MM-DD |
-| R-02 | [Example] Vendor fails to deliver on time | External | 2 (Medium) | 3 (High) | 6 | Mitigate | Include penalties in contract; Identify backup vendors; Schedule buffer | Procurement | Active | YYYY-MM-DD |
-| R-03 | [Example] Requirements change significantly | Scope | 3 (High) | 2 (Medium) | 6 | Control | Document requirements clearly; Establish change control process; Get signoff | Business Analyst | Active | YYYY-MM-DD |
-| R-04 | [Example] Technology doesn't perform as expected | Technical | 1 (Low) | 3 (High) | 3 | Accept | Run performance tests early; Plan for potential rework | Technical Lead | Closed | YYYY-MM-DD |
-| R-05 | [Example] Budget gets reduced mid-project | Financial | 1 (Low) | 3 (High) | 3 | Transfer | Document impact on deliverables; Create scaled-back backup plan | Project Manager | Watchlist | YYYY-MM-DD |
-| R-06 |  |  |  |  |  |  |  |  |  |  |
-| R-07 |  |  |  |  |  |  |  |  |  |  |
-| R-08 |  |  |  |  |  |  |  |  |  |  |
-| R-09 |  |  |  |  |  |  |  |  |  |  |
-| R-10 |  |  |  |  |  |  |  |  |  |  |
+| ID   | Risk Description                                 | Category  | Probability (1-3) | Impact (1-3) | Risk Score | Response Strategy | Mitigation Plan                                                              | Owner            | Status    | Last Update |
+| ---- | ------------------------------------------------ | --------- | ----------------- | ------------ | ---------- | ----------------- | ---------------------------------------------------------------------------- | ---------------- | --------- | ----------- |
+| R-01 | [Example] Key team member leaves project         | Resource  | 2 (Medium)        | 3 (High)     | 6          | Mitigate          | Cross-train team members; Document key knowledge; Identify backup resources  | Project Manager  | Active    | YYYY-MM-DD  |
+| R-02 | [Example] Vendor fails to deliver on time        | External  | 2 (Medium)        | 3 (High)     | 6          | Mitigate          | Include penalties in contract; Identify backup vendors; Schedule buffer      | Procurement      | Active    | YYYY-MM-DD  |
+| R-03 | [Example] Requirements change significantly      | Scope     | 3 (High)          | 2 (Medium)   | 6          | Control           | Document requirements clearly; Establish change control process; Get signoff | Business Analyst | Active    | YYYY-MM-DD  |
+| R-04 | [Example] Technology doesn't perform as expected | Technical | 1 (Low)           | 3 (High)     | 3          | Accept            | Run performance tests early; Plan for potential rework                       | Technical Lead   | Closed    | YYYY-MM-DD  |
+| R-05 | [Example] Budget gets reduced mid-project        | Financial | 1 (Low)           | 3 (High)     | 3          | Transfer          | Document impact on deliverables; Create scaled-back backup plan              | Project Manager  | Watchlist | YYYY-MM-DD  |
+| R-06 |                                                  |           |                   |              |            |                   |                                                                              |                  |           |             |
+| R-07 |                                                  |           |                   |              |            |                   |                                                                              |                  |           |             |
+| R-08 |                                                  |           |                   |              |            |                   |                                                                              |                  |           |             |
+| R-09 |                                                  |           |                   |              |            |                   |                                                                              |                  |           |             |
+| R-10 |                                                  |           |                   |              |            |                   |                                                                              |                  |           |             |
 
 ## Common Risk Categories
 
@@ -74,16 +75,16 @@ This risk register helps you identify, assess, and manage potential problems tha
 
 ## Sample Risk Descriptions
 
-| Risk Area | Example Risk Statements |
-|-----------|-------------------------|
-| **Resources** | "Key developer has limited availability due to other commitments" |
-|  | "Team lacks experience with the required technology" |
-| **Schedule** | "Dependent project is running behind schedule" |
-|  | "Timeline is aggressive with limited buffer for delays" |
-| **Technical** | "New technology hasn't been tested in our environment" |
-|  | "Integration between systems might be more complex than estimated" |
-| **Stakeholders** | "Key decision maker is often unavailable" |
-|  | "Multiple stakeholders have conflicting priorities" |
+| Risk Area        | Example Risk Statements                                            |
+| ---------------- | ------------------------------------------------------------------ |
+| **Resources**    | "Key developer has limited availability due to other commitments"  |
+|                  | "Team lacks experience with the required technology"               |
+| **Schedule**     | "Dependent project is running behind schedule"                     |
+|                  | "Timeline is aggressive with limited buffer for delays"            |
+| **Technical**    | "New technology hasn't been tested in our environment"             |
+|                  | "Integration between systems might be more complex than estimated" |
+| **Stakeholders** | "Key decision maker is often unavailable"                          |
+|                  | "Multiple stakeholders have conflicting priorities"                |
 
 ## Weekly Risk Review Questions
 
@@ -107,4 +108,4 @@ Review your risk register weekly by asking these questions:
 
 ---
 
-*Remember: Identifying risks is not negative thinking - it's good planning. The goal isn't to eliminate all risks (impossible) but to be prepared.*
+_Remember: Identifying risks is not negative thinking - it's good planning. The goal isn't to eliminate all risks (impossible) but to be prepared._

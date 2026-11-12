@@ -45,38 +45,56 @@
   --color-brand-navy-soft: var(--brand-navy-soft);
   --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Be Vietnam Pro", "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
 }
 
 :root {
   --radius: 0.75rem;
-  /* Paper cream background (from card-back mockups) */
-  --background: oklch(0.966 0.012 90);
-  /* Navy (from the game box) */
-  --foreground: oklch(0.32 0.055 252);
-  --card: oklch(0.99 0.005 95);
-  --card-foreground: oklch(0.32 0.055 252);
-  --popover: oklch(0.99 0.005 95);
-  --popover-foreground: oklch(0.32 0.055 252);
-  --primary: oklch(0.32 0.055 252);
-  --primary-foreground: oklch(0.97 0.012 90);
-  --secondary: oklch(0.93 0.02 92);
-  --secondary-foreground: oklch(0.32 0.055 252);
-  --muted: oklch(0.93 0.02 92);
-  --muted-foreground: oklch(0.52 0.035 252);
+  /* Warm white background (#FAFAF8) */
+  --background: oklch(0.985 0.003 90);
+  /* Navy (from the game box) - deeper contrast */
+  --foreground: oklch(0.25 0.06 252);
+  --card: oklch(0.995 0.002 90);
+  --card-foreground: oklch(0.25 0.06 252);
+  --popover: oklch(0.995 0.002 90);
+  --popover-foreground: oklch(0.25 0.06 252);
+  --primary: oklch(0.25 0.06 252);
+  --primary-foreground: oklch(0.985 0.003 90);
+  --secondary: oklch(0.96 0.008 90);
+  --secondary-foreground: oklch(0.25 0.06 252);
+  --muted: oklch(0.96 0.008 90);
+  --muted-foreground: oklch(0.5 0.035 252);
   /* Artichoke yellow (from the logo) */
   --accent: oklch(0.79 0.145 78);
-  --accent-foreground: oklch(0.27 0.05 252);
+  --accent-foreground: oklch(0.25 0.06 252);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.885 0.018 92);
-  --input: oklch(0.885 0.018 92);
+  --border: oklch(0.92 0.008 90);
+  --input: oklch(0.92 0.008 90);
   --ring: oklch(0.79 0.145 78);
   /* Small suit accents */
   --brand-yellow: oklch(0.79 0.145 78);
   --brand-green: oklch(0.58 0.11 152);
   --brand-red: oklch(0.56 0.15 30);
-  --brand-cream: oklch(0.966 0.012 90);
-  --brand-navy-soft: oklch(0.42 0.055 252);
+  --brand-cream: oklch(0.975 0.008 90);
+  --brand-navy-soft: oklch(0.38 0.055 252);
 }
 
 .dark {
