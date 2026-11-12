@@ -105,13 +105,19 @@ export function GameplayGallery() {
               </div>
             </div>
             <div className="overflow-hidden rounded-xl border border-border/80 bg-background p-4 sm:p-5 shadow-2xs">
-              <h3 className="font-heading text-sm sm:text-base font-bold text-primary mb-3">
-                Cấu trúc phân loại 132 lá bài
-              </h3>
+              <div className="mb-3">
+                <h3 className="font-heading text-sm sm:text-base font-bold text-primary">
+                  Thành phần trong hộp bài
+                </h3>
+                <div className="mt-1 text-xs text-muted-foreground leading-snug">
+                  <p>· 132 lá bài</p>
+                  <p>· 1 sách luật chơi</p>
+                </div>
+              </div>
               <div className="relative aspect-[4/3] rounded-lg bg-card/60 flex items-center justify-center p-2">
                 <img
                   src={unboxingCardsUrl}
-                  alt="Sơ đồ phân loại các bộ thẻ bài Life On Board"
+                  alt="Thành phần trong hộp bài Life On Board"
                   className="size-full object-contain"
                   loading="lazy"
                 />

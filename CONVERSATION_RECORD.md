@@ -220,3 +220,25 @@ Theo yêu cầu thẩm mỹ của người dùng ("Cái viền bao quanh thẻ d
 >    - Chạy `npm run format` và `npm run lint`: 0 errors.
 >    - Chạy `npx tsc --noEmit`: 0 errors.
 >    - Chạy `npm run build`: Hoàn thành 100%.
+
+---
+
+# Nhật Ký Thực Hiện: Cập Nhật Tiêu Đề Và Thành Phần Hộp Bài Trong Chi Tiết Mở Hộp
+
+> **Thời gian:** 12/11/2026  
+> **Phiên làm việc:** `d382c15e-969d-4c7c-899d-5ecbe8a909c6` (cập nhật thành phần hộp bài)  
+> **Nội dung:**
+>
+> 1. **Gameplay Gallery (`src/components/landing/gameplay-gallery.tsx`):**
+>    - Cập nhật tiêu đề card thứ 2 trong tab Chi tiết mở hộp (Unboxing):  
+>      _Từ:_ `"Cấu trúc phân loại 132 lá bài"`  
+>      _Sang:_ `"Thành phần trong hộp bài"`
+>    - Bổ sung 2 dòng mô tả phụ chữ nhỏ có dấu bullet `·`:
+>      - `· 132 lá bài`
+>      - `· 1 sách luật chơi`
+>    - Cập nhật thẻ `alt` của ảnh `unboxingCardsUrl` tương ứng thành `"Thành phần trong hộp bài Life On Board"`.
+> 2. **Kiểm thử chất lượng:**
+>    - Chạy `npm run format`: 0 errors.
+>    - Chạy `npm run lint`: 0 errors.
+>    - Chạy `npx tsc --noEmit`: 0 errors.
+>    - Chạy `npm run build`: Hoàn thành 100%.
