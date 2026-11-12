@@ -41,9 +41,9 @@ export function HeroSection() {
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Life On Board đưa các em học sinh vào vai nhà sáng lập: tự tuyển dụng nhân sự, phát
-            triển sản phẩm và ứng biến trước biến động thị trường trong 20–30 phút đầy ắp tiếng cười
-            cùng gia đình và bạn bè.
+            Life On Board đưa người chơi vào vai nhà sáng lập: tự tuyển dụng nhân sự, phát triển sản
+            phẩm và ứng biến trước biến động thị trường trong 20–30 phút đầy ắp tiếng cười cùng gia
+            đình và bạn bè.
           </p>
 
           <dl className="mt-8 grid w-full grid-cols-2 gap-3 sm:grid-cols-4">

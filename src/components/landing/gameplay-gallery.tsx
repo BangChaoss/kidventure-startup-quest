@@ -55,7 +55,7 @@ export function GameplayGallery() {
               }`}
             >
               <PackageOpen className="size-4" />
-              <span>Sơ đồ mở hộp (Unboxing)</span>
+              <span>Chi tiết mở hộp (Unboxing)</span>
             </button>
           </div>
         </div>

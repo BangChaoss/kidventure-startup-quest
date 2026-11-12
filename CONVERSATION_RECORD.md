@@ -199,3 +199,24 @@ Theo yêu cầu thẩm mỹ của người dùng ("Cái viền bao quanh thẻ d
 > 8. **Kiểm thử mã nguồn:**
 >    - `npx tsc --noEmit`: 0 lỗi.
 >    - `npm run build`: Build hoàn tất 100% cho cả Vite Client, SSR và Nitro Server.
+
+---
+
+# Nhật Ký Thực Hiện: Cập Nhật Thuật Ngữ Copywriting Theo Yêu Cầu
+
+> **Thời gian:** 12/11/2026  
+> **Phiên làm việc:** `d382c15e-969d-4c7c-899d-5ecbe8a909c6` (tiếp tục)  
+> **Nội dung:**
+>
+> 1. **Hero Section (`src/components/landing/hero-section.tsx`):**
+>    - Thay đổi văn bản mô tả chính: Chuyển cụm `"các em học sinh"` thành `"người chơi"`:  
+>      _Từ:_ _"Life On Board đưa các em học sinh vào vai nhà sáng lập..."_  
+>      _Sang:_ _"Life On Board đưa người chơi vào vai nhà sáng lập: tự tuyển dụng nhân sự, phát triển sản phẩm và ứng biến trước biến động thị trường trong 20–30 phút đầy ắp tiếng cười cùng gia đình và bạn bè."_
+> 2. **Gameplay Gallery (`src/components/landing/gameplay-gallery.tsx`):**
+>    - Cập nhật nhãn nút chuyển đổi chế độ xem Unboxing:  
+>      _Từ:_ `"Sơ đồ mở hộp (Unboxing)"`  
+>      _Sang:_ `"Chi tiết mở hộp (Unboxing)"`
+> 3. **Kiểm thử chất lượng:**
+>    - Chạy `npm run format` và `npm run lint`: 0 errors.
+>    - Chạy `npx tsc --noEmit`: 0 errors.
+>    - Chạy `npm run build`: Hoàn thành 100%.
